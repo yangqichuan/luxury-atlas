@@ -1,0 +1,313 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>72 个奢侈品牌与它们的招牌品类</title>
+<meta name="description" content="按集团、品牌和品类探索 72 家奢侈品牌，查找经典包袋、时装、腕表、珠宝、香水等代表作。">
+<meta name="theme-color" content="#641526">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="奢侈品牌互动图鉴">
+<meta property="og:description" content="72 个品牌，10 个品类。点开连线看经典款，也可以按集团或品类查找品牌。">
+<link rel="preload" as="image" href="illustrations/0.webp">
+<link rel="icon" href="data:,">
+<style>.hero{background-image:url("illustrations/0.webp")}
+.s1{background-image:url("illustrations/1.webp")}
+.s2{background-image:url("illustrations/2.webp")}
+.s3{background-image:url("illustrations/3.webp")}
+.s4{background-image:url("illustrations/4.webp")}
+.s5{background-image:url("illustrations/5.webp")}
+.s6{background-image:url("illustrations/6.webp")}
+*{box-sizing:border-box}
+:root{--body:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;--cn:"Songti SC","STSong","Noto Serif CJK SC",SimSun,serif;--en:Baskerville,"Times New Roman",serif;--wine:#641526;--ink:#341e1d;--paper:#fffcf5;--gold:#c6a164}
+body{margin:0;background:#e8dccc;color:var(--ink);font-family:var(--body)}
+main{max-width:1280px;margin:auto;background:linear-gradient(90deg,#f9f0df,#fffcf5 6%,#fffdf7 49%,#fffcf5 94%,#f8eddb);position:relative}
+.hero{aspect-ratio:3;background-size:cover;color:#fff1d2;display:flex;align-items:center;position:relative}
+.hero:before{content:'';position:absolute;inset:3.7% 1.2%;border:1px solid #e1b971;outline:1px solid #c09f66;outline-offset:4px}
+.cvr{width:54%;text-align:center;padding-left:2%;color:#f7d190}
+.cvr svg{width:11%;display:block;margin:auto}
+.cap{font:500 min(1.8vw,24px)/2 var(--en);letter-spacing:.26em}
+h1{margin:0;color:#fff5dd;font:900 min(6.25vw,80px)/1.42 var(--cn);letter-spacing:.04em}
+.cvr p{margin:.5em 0;color:#fff0da;font:600 min(2.15vw,28px)/1.45 var(--cn);letter-spacing:.07em}
+.cvr i{font:italic min(2.5vw,32px)/2 var(--en)}
+nav{position:sticky;top:0;z-index:8;background:#fffcf8f7;padding:12px 3% 8px;box-shadow:0px 1px 8px #47182718;backdrop-filter:blur(12px)}
+.input,.switch{display:flex;align-items:center;gap:8px}.switch{margin-top:8px}
+button,input,select{color:inherit;font:inherit;background:transparent;cursor:pointer;border:none;padding:0}
+input,select,.input button{border:1px solid #dac5ac;border-radius:6px;font-size:15px;padding:9px 10px;background:#fffdfa;height:42px;min-width:0}
+input{flex:1;cursor:text}
+.switch button{padding:6px 11px;font-size:15px;border-bottom:2px solid transparent}
+.switch button[aria-pressed=true]{color:var(--wine);font-weight:700;border-color:var(--wine)}
+#num{font-size:14px;margin-left:auto;color:#775340}
+.legend{text-align:center;padding:21px 2% 20px;color:#614738}
+.scale{display:flex;align-items:center;justify-content:center;gap:6%;font-size:clamp(13px,1.9vw,24px);font-weight:600;color:#442128}
+.scale span{display:flex;gap:.55em;align-items:center}
+.scale i{width:2.8em;display:inline-block;background:#7f2538;border-radius:1px}
+.wide{height:.58em}.medium{height:.31em}.thin{height:.13em}
+.desc{line-height:1.6;font-size:clamp(13px,1.6vw,20px);margin-top:.6em}.help{font-size:14px;margin-top:7px;color:#845044}
+section{padding:0 3% 13px}
+.title{background:linear-gradient(120deg,var(--dark),var(--accent) 40%,var(--dark));color:#fff3d9;display:flex;align-items:center;padding:16px 25px;gap:17px;position:relative}
+.title:before{content:'';position:absolute;inset:5px;border:1px solid #e7c284;pointer-events:none}
+.title i{font:normal 28px/1 var(--en);color:#fbd79c}.title strong{font:900 34px/1.4 var(--cn);letter-spacing:.035em}.title em{color:#f5d395;font:italic 32px/1 var(--en)}
+.title small{font-size:19px;color:#ffe9ca;margin-left:auto}
+.graph{position:relative;display:grid;grid-template-columns:29% 1fr 18%;padding:10px 0}
+.lines{position:relative;align-self:stretch}
+.lines svg{width:100%;height:100%;position:absolute;inset:0;overflow:visible}
+.lines path{transition:opacity .17s ease;cursor:pointer}
+.left,.right{display:grid;grid-auto-rows:1fr;min-width:0;align-items:stretch}
+.left button,.right button{display:flex;align-items:center;justify-content:flex-start;text-align:left;gap:14px;padding:3px;min-width:0;position:relative}
+.left button:not(:last-child):after{content:'';position:absolute;height:1px;left:0;right:16px;bottom:0;background:linear-gradient(90deg,#c3a16a20,#d7b9937f,transparent)}
+.left button{min-height:93px}
+.right button{padding-left:20px;min-height:80px;color:var(--c)}
+.left button:hover,.right button:hover,.card:hover{background:#deb6841f}
+.lines.fade path:not(.hi){opacity:.075!important}
+.pic{width:83px;height:83px;background-size:400% 300%;mix-blend-mode:multiply;flex:none;display:block}
+.brandtxt{display:flex;flex-direction:column;justify-content:center;flex:1;min-width:0}
+.brandtxt b{font:900 25px/1.25 var(--cn);color:var(--accent)}
+.brandtxt b.long{font-size:21px}
+.brandtxt i{font:600 19px/1.24 var(--en);color:#4d3631}
+.brandtxt i.long{font-size:16px}
+.brandtxt small{font-size:17px;color:#704f3e;line-height:1.4}
+.right b{font:900 27px/1.4 var(--cn);letter-spacing:1.5px}
+.right small{display:block;font-size:17px;color:#805f4d;margin-top:1px;line-height:1.45}
+.right button:before,.left button:before{content:"";height:var(--height,0);width:6px;position:absolute;top:50%;transform:translateY(-50%);background:var(--c,var(--accent))}
+.right button:before{left:0}.left button:before{right:0}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{border-bottom:1px solid #e2d6ba;padding:10px 6px 16px;display:flex;align-items:center;flex-direction:column;min-width:0}
+.card .pic{width:148px;height:148px;max-width:95%;aspect-ratio:1}
+.card .brandtxt{align-items:center;gap:4px}
+.card sup{font-size:15px;color:#785848;padding-top:5px}
+footer{background:linear-gradient(100deg,#430c1c,#731426,#430c1c);color:#fff1dc;text-align:center;padding:25px}
+footer h3{font:900 34px/1.35 var(--cn);letter-spacing:.08em;margin:0 0 .6em}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);font-size:20px;line-height:1.55}
+.notes div+div{border-left:1px solid #a37850}
+.notes strong,.notes b{display:block}.notes b{font:800 26px/1.5 var(--cn);color:#ffdf9e}.notes strong{font-size:22px;margin-bottom:.2em}
+.credit{border-top:1px solid #b8884e;margin:1em auto 0;padding-top:1em;font-size:18px;color:#f5d597;line-height:1.6}
+#refs{padding:18px 4%;color:#775444;line-height:1.8}
+.refgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-bottom:18px;gap:3px}
+a{color:#67323e}summary{cursor:pointer}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+dialog{background:#fffaf1;color:#301a1c;max-width:min(92%,510px);width:500px;padding:22px;border:1px solid #c09a64;box-shadow:0 18px 60px #35001525;border-radius:10px}
+dialog::backdrop{background:#23030f70}
+dialog form{position:absolute;top:0;right:0}
+dialog form button{width:48px;height:48px;font-size:30px}
+#details{text-align:center}
+#details .pic{width:155px;height:155px;margin:auto}
+#details h2{font:900 25px/1.4 var(--cn);margin:4px 0}
+#details .org{color:var(--wine);font-size:14px;font-weight:600;margin:0 25px}
+#details p{font-size:15px;color:#654539;margin:4px 0 12px;line-height:1.55}
+#details button{display:grid;grid-template-columns:5em 3em 1fr;gap:6px;text-align:left;align-items:center;border-top:1px solid #dfceb5;padding:11px 0;width:100%;font-size:14px}
+#details button span{font-size:13px;color:#835d3e}
+#details .other{text-align:left;color:#6e4e38;font-size:13px;line-height:1.65;margin-top:14px}
+.empty{text-align:center;padding:50px 10px}
+@media(max-width:950px){
+ .left button{min-height:74px;gap:6px}.right button{min-height:58px;padding-left:11px}
+ .title{padding:11px 15px;gap:10px}.title i,.title em{font-size:21px}.title strong{font-size:23px}.title small{font-size:15px}
+ .brandtxt b{font-size:19px}.brandtxt i{font-size:15px}.brandtxt b.long,.brandtxt i.long{font-size:13px}
+ .brandtxt small{font-size:13px}.pic{width:57px;height:57px}.graph{grid-template-columns:33% 1fr 18%}
+ .right b{font-size:19px}.right small{font-size:14px}
+ .notes,.credit,#refs{font-size:14px}.notes strong{font-size:16px}.notes b{font-size:19px}
+ footer h3{font-size:25px}.cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:720px){
+ .input{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+ .input input{grid-column:1/3;grid-row:1}.input button{grid-row:1;grid-column:3}.input input{font-size:16px}
+ select,.input button{font-size:13px;padding:4px;height:37px;width:100%}
+ .switch{margin-top:4px}.switch button{font-size:14px;padding:5px 6px}#num{font-size:12px}
+ nav{padding:7px 3% 4px}.hero:before{outline:none}.cvr i,.cap{font-size:2.8vw}
+ .legend{padding:14px 4%}.scale{gap:4%}.scale i{width:1.55em}
+ .help{font-size:12px}.desc{font-size:12px}
+ .title{padding:10px 12px;gap:7px}.title strong{font-size:17px}.title i{font-size:17px}.title em{font-size:14px}.title small{font-size:12px}
+ .graph{grid-template-columns:33% 1fr 22%}
+ .left button,.right button{min-height:58px}.left button{padding:4px 6px 4px 1px}.left button .pic,.left button .brandtxt small{display:none}
+ .left button:before,.right button:before{width:3px}.brandtxt i,.brandtxt i.long{font-size:12px;font-weight:500;overflow-wrap:anywhere}
+ .brandtxt b{font-size:16px}.brandtxt b.long{font-size:14px;letter-spacing:0}
+ .right b{font-size:clamp(12px,3.4vw,17px);letter-spacing:0}.right small{font-size:12px}
+ .right button{padding:2px 0 2px 8px}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card .pic{width:116px;height:116px}.card sup{font-size:12px}
+ footer{padding:14px}.notes{display:block}.notes div{padding:12px 0}.notes div+div{border:0;border-top:1px solid #9d6f4d}.credit{font-size:12px}
+}
+@media(max-width:415px){.title em{display:none}.switch button{padding:4px}.input{gap:4px}}
+.poster nav,.poster details,.poster .help{display:none}
+.poster section{padding-bottom:8px}
+.poster main:before{content:'';position:absolute;inset:12px;border:1px solid #c8a56b;z-index:2;pointer-events:none}
+.graph.compare{grid-template-columns:35% 1fr 18%}
+.compare .left button .pic{display:none}
+.compare .left button{min-height:80px}
+.compare .left .brandtxt{padding-right:6px}
+.compare .left .brandtxt small{display:block;overflow-wrap:anywhere}
+.compare .left .brandtxt i{font-style:normal;font-size:14px;font-weight:400;color:#806d5c}
+.compare .right{grid-auto-rows:1fr}
+@media(max-width:720px){.graph.compare{grid-template-columns:43% 1fr 21%}.compare .left button{min-height:70px}.compare .left .brandtxt i{font-size:11px}.compare .left .brandtxt small{font-size:12px}}
+.compare .right button{align-items:flex-start}
+.compare .right button span{position:sticky;top:43vh;display:block;margin-block:8px}
+.compare .right button{background:transparent}
+.compare .right button span:hover{text-decoration:underline}
+</style></head>
+<body><main>
+<header class="hero"><div class="cvr"><svg viewBox="0 0 120 64" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M60 2 71 21 60 40 49 21ZM60 2v38M49 21h22M52 33 32 14l2 19 20 7M68 33l20-19-2 19-20 7M30 26Q9 14 3 26q-3 9 6 9t3-7M90 26q21-12 27 0 3 9-6 9t-3-7M23 35q9 11 37 11t37-11M34 50q26 7 52 0"/><circle cx="60" cy="59" r="3" fill="currentColor"/><circle cx="26" cy="7" r="2.5"/><circle cx="94" cy="7" r="2.5"/></svg><div class="cap">L’ATLAS DU LUXE</div><h1>奢侈品牌与品类</h1><p>从 72 个品牌看懂 10 个品类</p><i>Édition 2026</i></div></header>
+<nav><div class="input"><input id="query" type="search" aria-label="搜索品牌或产品" placeholder="搜索品牌、缩写或代表作" autocomplete="off">
+<select aria-label="按集团查找" id="group"><option value="">全部分组</option><option value="0">路威酩轩集团</option><option value="1">开云集团</option><option value="2">历峰集团</option><option value="3">普拉达集团</option><option value="4">斯沃琪集团</option><option value="5">雅诗兰黛集团</option><option value="6">其他知名品牌</option></select>
+<select aria-label="选择品类" id="cats"><option value="">全部品类</option></select>
+<select aria-label="线宽" id="level"><option value="1">全部连线</option><option value="2">重要与招牌</option><option value="3">只看招牌</option></select>
+<button id="clear">重置</button></div><div class="switch"><button id="flow" aria-pressed="true">品牌连线</button><button id="book" aria-pressed="false">看图识款</button><span aria-live="polite" id="num"></span></div></nav>
+<div class="legend"><div class="scale"><span><i class="wide"></i>招牌品类</span><span><i class="medium"></i>重要品类</span><span><i class="thin"></i>延伸品类</span></div>
+<div class="desc">颜色对应右侧品类，线越粗，品牌在这个品类中越有代表性。分档为编辑判断，不代表市场份额。</div>
+<div class="help">点品牌看它的代表作，点品类比较相关品牌，点连线查具体款式。</div></div>
+<div id="graph"></div>
+<footer><h3>品牌之间的三种关系</h3><div class="notes"><div><b>参股</b><strong>开云集团 · 华伦天奴</strong>开云持有 30% 股份，<br>Mayhoola 持有其余 70%。</div><div><b>授权</b><strong>普拉达 → 欧莱雅集团</strong>普拉达授权欧莱雅开发和<br>销售 Prada 美妆产品。</div><div><b>合作</b><strong>梵诗柯香 × 巴卡拉</strong>为庆祝巴卡拉创立 250 周年，<br>双方合作推出晶红 540 香水。</div></div>
+<div class="credit">2026.12　◇　精选品牌及代表性产品线，包含授权系列。插画为示意，部分中文名采用常用译名。</div></footer>
+<details id="refs"><summary>分档方法与参考资料</summary><p>每条线都对应一个产品或系列。根据经典款的辨识度、产品线延续性与品牌长期定位，分为三档。招牌品类是常被用来认识该品牌的领域，重要品类有较成熟的产品线，延伸品类仅举出一部分跨界产品。线宽只表示顺序，不能相加或换算成份额。未画线的品类也可能有产品。</p><p>分组按品牌归属，连线按消费者看到的产品品牌，包含授权生产的香水、美妆等。家居文具包括水晶、餐瓷、香氛蜡烛和书写工具。资料截至 2026 年 12 月。以下为部分官方资料，分档由本图编者判断。</p><div class="refgrid"><a href="https://www.lvmh.cn/our-maisons/fashion-leather-good" target="_blank" rel="noreferrer">路威酩轩 · 时装与皮具 ↗</a><a href="https://www.lvmh.com/en/our-maisons/watches-jewelry/" target="_blank" rel="noreferrer">路威酩轩 · 钟表与珠宝 ↗</a><a href="https://www.lvmh.com/en/our-maisons/perfumes-cosmetics/guerlain" target="_blank" rel="noreferrer">路威酩轩 · 娇兰 ↗</a><a href="https://www.lvmh.com/en/our-maisons/wines-spirits/moet-chandon/" target="_blank" rel="noreferrer">路威酩轩 · 酩悦 ↗</a><a href="https://www.lvmh.cn/our-maisons/perfumes-cosmetics/maison-francis-kurkdjian" target="_blank" rel="noreferrer">路威酩轩 · 梵诗柯香 ↗</a><a href="https://www.lvmh.cn/our-group/history" target="_blank" rel="noreferrer">路威酩轩 · 集团历史 ↗</a><a href="https://www.kering.com/cn/talent/who-we-are/our-houses/" target="_blank" rel="noreferrer">开云 · 旗下品牌 ↗</a><a href="https://www.richemont.com/media/umtpdjzz/ad-hoc-announcement-pursuant-to-art-53-lr-fy26-annual-report-announcement-en.pdf#page=1" target="_blank" rel="noreferrer">历峰 · 品牌与业务板块 ↗</a><a href="https://www.pradagroup.com/content/dam/pradagroup/documents/2025/Dicembre/inglese/PR_Closing%20announcement%20Versace_ENG.pdf#page=1" target="_blank" rel="noreferrer">普拉达 · 完成范思哲收购 ↗</a><a href="https://www.swatchgroup.com/en/brands-companies" target="_blank" rel="noreferrer">斯沃琪 · 旗下品牌 ↗</a><a href="https://www.elcompanies.com/en/who-we-are/about-us" target="_blank" rel="noreferrer">雅诗兰黛 · 品牌组合 ↗</a><a href="https://finance.hermes.com/en/share-and-dividend/" target="_blank" rel="noreferrer">爱马仕 · 持股情况 ↗</a><a href="https://www.beiersdorf.com/brands/la-prairie" target="_blank" rel="noreferrer">拜尔斯道夫 · 莱珀妮 ↗</a><a href="https://corp.shiseido.com/en/newsimg/4146_d6d17_en.pdf#page=4" target="_blank" rel="noreferrer">资生堂 · 肌肤之钥 ↗</a><a href="https://www.kering.com/en/news/amendment-to-the-valentino-shareholders-agreement/" target="_blank" rel="noreferrer">开云 · 华伦天奴持股安排 ↗</a><a href="https://www.pradagroup.com/content/dam/pradagroup/documents/Shareholderinformation/2019/inglese/e-Voluntary%20Announcement%20License%20Agreement%20with%20L%27Oreal.pdf#page=1" target="_blank" rel="noreferrer">普拉达 · 美妆授权协议 ↗</a><a href="https://www.franciskurkdjian.com/us-en/landing-baccaratrouge540-eau-de-parfum.html" target="_blank" rel="noreferrer">梵诗柯香 · 晶红 540 的由来 ↗</a><a href="https://www.patek.com/en/manufacture/a-story-of-independence/our-values" target="_blank" rel="noreferrer">百达翡丽 · 家族制表 ↗</a><a href="https://www.rolex.com/en-gb/about-rolex" target="_blank" rel="noreferrer">劳力士 · 独立制表 ↗</a><a href="https://www.capriholdings.com/news/news-details/2026/Capri-Holdings-Limited-Reports-Second-Quarter-Fiscal-2027-Results/default.aspx" target="_blank" rel="noreferrer">Capri · Jimmy Choo ↗</a><a href="https://www.elcompanies.com/en/news-and-media/newsroom/press-releases/2023/04-28-2023-171511000" target="_blank" rel="noreferrer">雅诗兰黛 · 收购 Tom Ford ↗</a><a href="https://www.ginori1735.com/us/en/tea-cup-oriente-italiano-azalea-set-two-oriente-italiano-003rg00-ftz401010220g00124500" target="_blank" rel="noreferrer">基诺里 · 东方系列瓷杯 ↗</a><a href="https://www.chaumet.com/cn_zh/josephine-aigrette-ring-083590" target="_blank" rel="noreferrer">尚美巴黎 · 白鹭戒指 ↗</a><a href="https://www.jaeger-lecoultre.com/sg-sc/jaeger-lecoultre-reverso-history" target="_blank" rel="noreferrer">积家 · 翻转腕表 ↗</a><a href="https://www.church-footwear.com/gb/en/c/men/icons/consul" target="_blank" rel="noreferrer">丘奇 · Consul 牛津鞋 ↗</a><a href="https://www.baccarat.com/en_jp/barware-and-dining/barware/tumblers-and-highballs/dahlia-tumbler-2026-2817266.html" target="_blank" rel="noreferrer">巴卡拉 · 2026 大丽花水晶杯 ↗</a><a href="https://www.chanel.com/us/watches-fine-jewelry/" target="_blank" rel="noreferrer">香奈儿 · 腕表与高级珠宝 ↗</a><a href="https://www.hermes.com/us/en/" target="_blank" rel="noreferrer">爱马仕 · 产品系列 ↗</a><a href="https://www.gucci.com/us/en/ca/women/handbags-c-women-handbags" target="_blank" rel="noreferrer">古驰 · 手袋 ↗</a><a href="https://www.dior.com/en_us/beauty/fragrance/womens-fragrance" target="_blank" rel="noreferrer">迪奥 · 香水 ↗</a></div>
+<details><summary>插画制作与提示词</summary><pre>由内置 imagegen 创作插画，图文与关系线单独排版。
+奢侈品牌关系图鉴  /  内置 imagegen 插画提示词
+
+题图
+
+Use case: illustration-story. Very wide 3:1 panoramic horizontal header artwork for a sumptuous French high jewelry editorial atlas. Entire canvas rich dark oxblood burgundy background, hand painted velvet on heavy matte paper with very fine subtle grain. Extremely asymmetric layout. Leave left 52% an entirely clear negative space plain dark wine red for typesetting later. ALL objects grouped very close together on RIGHT HALF ONLY, arranged in a luxurious, intimate, layered still life. An iconic structured deep oxblood Hermès Birkin leather bag with top handles and delicate golden lock and straps, an elegant small vintage rectangular golden perfume flacon in front, a small open dark red velvet ring box with a magnificent luminous oval emerald framed in diamonds, a glowing strand of opalescent pearls curving down across the table, and a single large soft ballet-pink garden rose with two dark leaves rising behind the bag at right edge. Rich crimson folds of draped silk at far right edge. Three tiny glints of light on the jewels. Sumptuous hand-painted 1950s haute couture editorial, meticulously detailed opaque gouache, gold leaf, fine etched hatch marks, deep luminous shadows, beautiful feminine French elegance. Hand-rendered painterly shadows, elegant confident linework, luxe realism with visible artistic strokes, no CGI. A sharp warm spotlight from upper left. Gold hardware sparkles. The artwork goes to the edges, no frame, no writing, no watermark, no letters, NO type or text.
+
+
+产品插画组 1
+
+Use case: illustration-story. Asset: an immaculate illustrator's contact sheet for a luxury heritage encyclopedia. WIDE landscape canvas, exact 4:3 aspect ratio. TWELVE separate, exceptionally elegant miniature product portraits. MANDATORY GEOMETRY: arrange in 4 perfectly even COLUMNS across, 3 perfectly even ROWS down. The entire background is pure paper WHITE (#ffffff), no visible grid, no panels, no borders, no labels, no captions. Twelve imaginary equal square cells. Each object is centered separately exactly at the middle of its own cell (horizontal center 12.5%, 37.5%, 62.5%, 87.5%, vertical center 16.67%, 50%, 83.33%). Each object must fit comfortably in its cell with generous white margins on ALL sides, about 14% on each side. No overlap. Draw at equal visual size, not to relative scale. Entire objects including handles visible, no cropping. Each subject a SINGLE complete iconic object on white with a subtle tiny warm contact shadow only, 3/4 front view like a fine catalogue. Extreme finesse, high fashion French atelier illustration, jewel-toned hand-painted watercolour and gouache, delicate precise contour, artisanal ink hatching, subtle paper texture WITHIN each subject, luminous gold highlights on hardware. Lustrous, saturated, exquisite, polished yet hand illustrated. Carefully follow the individual iconic shapes of the actual models with realistic detail. No invented logos, no extraneous lettering or decoration, no people, no floating straps or packaging, no repeated objects.
+Row ONE from left to right: (1) Louis Vuitton Speedy 25 classic brown monogram canvas Boston handbag with two short honey vachetta rolled handles and brass padlock, (2) blush rose Lady Dior cannage quilted square handbag with two short arched handles and hanging gold letter charms, (3) tan rust brown LOEWE Puzzle bag with angular origami patchwork leather and short handle, (4) smooth glossy black Celine Triomphe rectangular flap bag with centered gold double C Triomphe clasp and long strap tucked away.
+Row TWO left to right: (1) a Fendi Baguette 1997 purple sequin small horizontal shoulder bag with FF buckle and short strap, (2) one Loro Piana sand beige suede Summer Walk loafer, white sole side view, (3) Guerlain Shalimar perfume fan-shaped clear pedestal bottle, golden amber liquid with a blue fan stopper and dark blue tassel, (4) Maison Francis Kurkdjian Baccarat Rouge 540 eau de parfum transparent square bottle, golden amber liquid, small rectangular RED front label and reflective GOLD square cap.
+Row THREE left to right: (1) one Tiffany Setting classic solitaire six-prong round diamond platinum engagement ring in front of a closed small Tiffany robin egg blue box with white bow, one compact grouping; (2) one Bulgari Serpenti Viper rose-gold snake bracelet with flexible geometric scales and pavé diamonds coiling around twice, (3) one TAG Heuer Monaco watch with square blue dial and two white subdials, red seconds hand and a blue leather strap curved back on itself, (4) one unopened iconic Moët &amp; Chandon Impérial Brut green champagne bottle with pale gold label, gold foil neck and black bow tie. No glass beside it.
+
+
+产品插画组 2
+
+Use case: illustration-story. Asset: an immaculate illustrator's contact sheet for a luxury heritage encyclopedia. WIDE landscape canvas, exact 4:3 aspect ratio. TWELVE separate, exceptionally elegant miniature product portraits. MANDATORY GEOMETRY: arrange in 4 perfectly even COLUMNS across, 3 perfectly even ROWS down. The entire background is pure paper WHITE (#ffffff), no visible grid, no panels, no borders, no labels, no captions. Twelve imaginary equal square cells. Each object is centered separately exactly at the middle of its own cell (horizontal center 12.5%, 37.5%, 62.5%, 87.5%, vertical center 16.67%, 50%, 83.33%). Each object must fit comfortably in its cell with generous white margins on ALL sides, about 14% on each side. No overlap. Draw at equal visual size, not to relative scale. Entire objects including handles visible, no cropping. Each subject a SINGLE complete iconic object on white with a subtle tiny warm contact shadow only, 3/4 front view like a fine catalogue. Extreme finesse, high fashion French atelier illustration, jewel-toned hand-painted watercolour and gouache, delicate precise contour, artisanal ink hatching, subtle paper texture WITHIN each subject, luminous gold highlights on hardware. Lustrous, saturated, exquisite, polished yet hand illustrated. Carefully follow the individual iconic shapes of the actual models with realistic detail. No invented logos, no extraneous lettering or decoration, no people, no floating straps or packaging, no repeated objects.
+Row ONE from left to right: (1) Gucci Jackie 1961 medium oxblood red half-moon hobo shoulder handbag, one curved handle, gold piston clasp, (2) Saint Laurent Le 5 à 7 small glossy black crescent hobo with hooked gold vertical YSL monogram clasp, (3) Bottega Veneta Andiamo dark rich olive green woven intrecciato leather handbag, gold metal knot, one top handle, long shoulder strap tucked, (4) Balenciaga Le City black distressed lambskin motorcycle bag with studded hardware and small front zip and tassels, short top handles.
+Row TWO left to right, large close-up single jewelry portraits then teacup: (1) a single Boucheron Quatre Classique wide ring with four horizontal bands of contrasting dark brown grooved ceramic, white pavé diamonds and yellow and pink gold, (2) a single Pomellato Nudo rose gold ring with huge cushion cut sky blue gemstone in a square rounded cut, (3) a Qeelin Wulu pendant in red agate and rose gold, a small red upper circle and larger lower red circle connected into an elegant double gourd shape, fine border of white diamonds, a short delicate arc of gold chain, (4) a single Ginori 1735 Oriente Italiano Azalea pink porcelain tea cup on its matching saucer with intricate cobalt blue floral chinoiserie and gold handle.
+Row THREE left to right, jewelry macro details: (1) a single yellow gold Cartier LOVE rigid bangle with signature evenly spaced engraved round slotted screw motifs viewed at an angle, (2) a single Van Cleef and Arpels Vintage Alhambra pendant: malachite green FOUR-leaf clover of exactly four round lobes with gold bead border and short gold chain, (3) a single Buccellati Macri gold cuff bracelet, broad brushed golden band set with tiny diamonds mounted in star-shaped white gold rosettes, (4) a single Piaget Possession rose gold band ring with two rows of pavé diamonds framing a spinning rose gold central band with one round diamond.
+
+
+产品插画组 3
+
+Use case: illustration-story. Asset: an immaculate illustrator's contact sheet for a luxury heritage encyclopedia. WIDE landscape canvas, exact 4:3 aspect ratio. TWELVE separate, exceptionally elegant miniature product portraits. MANDATORY GEOMETRY: arrange in 4 perfectly even COLUMNS across, 3 perfectly even ROWS down. The entire background is pure paper WHITE (#ffffff), no visible grid, no panels, no borders, no labels, no captions. Twelve imaginary equal square cells. Each object is centered separately exactly at the middle of its own cell (horizontal center 12.5%, 37.5%, 62.5%, 87.5%, vertical center 16.67%, 50%, 83.33%). Each object must fit comfortably in its cell with generous white margins on ALL sides, about 14% on each side. No overlap. Draw at equal visual size, not to relative scale. Entire objects including handles visible, no cropping. Each subject a SINGLE complete iconic object on white with a subtle tiny warm contact shadow only, 3/4 front view like a fine catalogue. Extreme finesse, high fashion French atelier illustration, jewel-toned hand-painted watercolour and gouache, delicate precise contour, artisanal ink hatching, subtle paper texture WITHIN each subject, luminous gold highlights on hardware. Lustrous, saturated, exquisite, polished yet hand illustrated. Carefully follow the individual iconic shapes of the actual models with realistic detail. No invented logos, no extraneous lettering or decoration, no people, no floating straps or packaging, no repeated objects.
+Row ONE left to right, four distinctive items: (1) Jaeger-LeCoultre Reverso art deco rectangular watch, silver face black Arabic numerals and burgundy leather strap curved around itself, (2) Vacheron Constantin Overseas blue dial sports watch, distinctive six-notch Maltese cross steel bezel and integrated steel bracelet clasped, (3) IWC Portugieser Chronograph, white round dial, blue Arabic numerals and two subdials at 12 and 6, dark navy leather strap clasped, (4) Montblanc Meisterstück black fountain pen with exquisite engraved exposed gold nib, cap posted on back, angled lower left to upper right, NO writing or ink.
+Row TWO left to right: (1) Prada Galleria Saffiano structured pale powder-blue leather double-handle bag with small triangular metal plaque, no long strap, (2) one blush pink silk Miu Miu ballet flat shoe with a black elastic band across the arch, tiny bow and square toe, (3) Versace iconic floor-length black fitted safety pin evening gown as if on invisible mannequin with a thigh slit and big gold safety pins fastening cutouts on sides, just dress, without person or hanger, (4) Church's Consul polished black leather cap-toe Oxford lace-up shoe, one shoe only.
+Row THREE left to right, three different watches, each with strap neatly clasped around itself, and diamond pendant: (1) Omega Speedmaster Moonwatch, steel watch with a round black dial and three small black subdials, steel linked bracelet, (2) Breguet Reine de Naples watch with egg shaped oval dial, off-centre numbered mother-of-pearl face, sparkling diamond rim, powder blue silk strap, (3) Blancpain Fifty Fathoms diver's watch, distinctive large round bold deep blue thick diving bezel with white numerals, blue dial and navy fabric strap, (4) a single Harry Winston Sunflower pendant, a rosette of a large central brilliant white diamond surrounded by smaller round brilliant cut sparkling white diamonds on fine platinum chain, luminous highlights, no box.
+
+
+产品插画组 4
+
+Use case: illustration-story. Asset: an immaculate illustrator's contact sheet for a luxury heritage encyclopedia. WIDE landscape canvas, exact 4:3 aspect ratio. TWELVE separate, exceptionally elegant miniature product portraits. MANDATORY GEOMETRY: arrange in 4 perfectly even COLUMNS across, 3 perfectly even ROWS down. The entire background is pure paper WHITE (#ffffff), no visible grid, no panels, no borders, no labels, no captions. Twelve imaginary equal square cells. Each object is centered separately exactly at the middle of its own cell (horizontal center 12.5%, 37.5%, 62.5%, 87.5%, vertical center 16.67%, 50%, 83.33%). Each object must fit comfortably in its cell with generous white margins on ALL sides, about 14% on each side. No overlap. Draw at equal visual size, not to relative scale. Entire objects including handles visible, no cropping. Each subject a SINGLE complete iconic object on white with a subtle tiny warm contact shadow only, 3/4 front view like a fine catalogue. Extreme finesse, high fashion French atelier illustration, jewel-toned hand-painted watercolour and gouache, delicate precise contour, artisanal ink hatching, subtle paper texture WITHIN each subject, luminous gold highlights on hardware. Lustrous, saturated, exquisite, polished yet hand illustrated. Carefully follow the individual iconic shapes of the actual models with realistic detail. No invented logos, no extraneous lettering or decoration, no people, no floating straps or packaging, no repeated objects.
+Row ONE left to right: (1) Estée Lauder Advanced Night Repair serum in the signature square amber-brown glass bottle with gold collar and ivory pipette dropper, (2) Crème de la Mer moisturizer in round white porcelain pot with white cap and small dark-green lettering on the front, (3) Jo Malone London English Pear &amp; Freesia Cologne, rectangular clear glass golden perfume with polished silver domed cap and cream label with black hairline border, (4) Tom Ford lipstick, red lipstick bullet extended from its square black lacquer and gold tube, standing upright alongside the removed cap, compact arrangement.
+Row TWO left to right: (1) Hermès Birkin 30 satchel bag in warm toffee cognac leather with gold hardware two short handles and padlock, (2) classic Chanel black quilted lambskin double flap handbag with interlocking gold CC clasp and gold-and-black linked chain draped over the top of the bag, (3) Rolex Datejust 36 two-tone steel and gold wristwatch with champagne dial, cyclops date, gold fluted bezel and Jubilee bracelet, closed with curved back, (4) Patek Philippe Nautilus navy blue dial brushed steel watch, rounded octagonal bezel with little lateral ears, matching integrated steel bracelet closed with curved back.
+Row THREE left to right: (1) Burberry classic beige double-breasted belted trench coat with black buttons on invisible mannequin, hint of its check lining in collar, (2) Max Mara 101801 Icon camel wool double-breasted cashmere overcoat with wide lapels on invisible mannequin, (3) Moncler Maya shiny black hooded down puffer jacket on invisible mannequin, (4) Valentino Garavani Rockstud nude and rose leather pointed toe high heel pump with gold pyramid studs on thin strappy slings. No people.
+
+
+产品插画组 5
+
+Use case: illustration-story. Asset: an immaculate illustrator's contact sheet for a luxury heritage encyclopedia. WIDE landscape canvas, exact 4:3 aspect ratio. TWELVE separate, exceptionally elegant miniature product portraits. MANDATORY GEOMETRY: arrange in 4 perfectly even COLUMNS across, 3 perfectly even ROWS down. The entire background is pure paper WHITE (#ffffff), no visible grid, no panels, no borders, no labels, no captions. Twelve imaginary equal square cells. Each object is centered separately exactly at the middle of its own cell (horizontal center 12.5%, 37.5%, 62.5%, 87.5%, vertical center 16.67%, 50%, 83.33%). Each object must fit comfortably in its cell with generous white margins on ALL sides, about 14% on each side. No overlap. Draw at equal visual size, not to relative scale. Entire objects including handles visible, no cropping. Each subject a SINGLE complete iconic object on white with a subtle tiny warm contact shadow only, 3/4 front view like a fine catalogue. Extreme finesse, high fashion French atelier illustration, jewel-toned hand-painted watercolour and gouache, delicate precise contour, artisanal ink hatching, subtle paper texture WITHIN each subject, luminous gold highlights on hardware. Lustrous, saturated, exquisite, polished yet hand illustrated. Carefully follow the individual iconic shapes of the actual models with realistic detail. No invented logos, no extraneous lettering or decoration, no people, no floating straps or packaging, no repeated objects.
+Row ONE left to right: (1) a single black leather patent Christian Louboutin So Kate pump, side and back to reveal elegant red sole and slim tall 120mm stiletto, (2) one Ferragamo Vara burgundy red round toe low block heel shoe with matching grosgrain bow and gold plaque, (3) one Manolo Blahnik Hangisi royal blue satin pump with round-edged square silver crystal buckle, (4) one Jimmy Choo Romy champagne glitter pointed stiletto, elegant and minimal.
+Row TWO left to right: (1) Audemars Piguet Royal Oak classic brushed stainless steel watch, faceted octagonal bezel with visible screws, blue tapisserie dial and integrated bracelet, closed bracelet curved backwards, (2) Chopard Happy Diamonds Icons heart pendant, two nested gold hearts around five loose diamonds floating between transparent glass on a short gold chain, (3) one Mikimoto white Akoya pearl necklace, large luminous pearls, coiled in 2 loops, (4) a single beautiful translucent Butterfly Graff diamond pendant, four articulated marquise butterfly wings in white diamonds and white gold on a short length of fine chain, no other objects.
+Row THREE left to right: (1) one exquisite Baccarat Dahlia 2026 clear crystal low round tumbler, slightly flaring mouth, smooth undecorated upper portion, iridescent beveled cut crystal flower petal facets on lower third, front view slightly from above with a touch of gold and pale blue reflected light, no drink, no stem, (2) Diptyque Baies classic white scented candle, transparent glass and black and white oval calligraphic sticker, (3) a round deep electric cobalt BLUE La Prairie skin caviar luxe cream moisturizer pot with polished silver lid, (4) one huge rounded faceted navy and gold Clé de Peau Beauté La Crème face cream pot in a sparkling crystal shell.
+
+
+产品插画组 6
+
+Use case: illustration-story. Asset: an immaculate illustrator's contact sheet for a luxury heritage encyclopedia. WIDE landscape canvas, exact 4:3 aspect ratio. TWELVE separate, exceptionally elegant miniature product portraits. MANDATORY GEOMETRY: arrange in 4 perfectly even COLUMNS across, 3 perfectly even ROWS down. The entire background is pure paper WHITE (#ffffff), no visible grid, no panels, no borders, no labels, no captions. Twelve imaginary equal square cells. Each object is centered separately exactly at the middle of its own cell (horizontal center 12.5%, 37.5%, 62.5%, 87.5%, vertical center 16.67%, 50%, 83.33%). Each object must fit comfortably in its cell with generous white margins on ALL sides, about 14% on each side. No overlap. Draw at equal visual size, not to relative scale. Entire objects including handles visible, no cropping. Each subject a SINGLE complete iconic object on white with a subtle tiny warm contact shadow only, 3/4 front view like a fine catalogue. Extreme finesse, high fashion French atelier illustration, jewel-toned hand-painted watercolour and gouache, delicate precise contour, artisanal ink hatching, subtle paper texture WITHIN each subject, luminous gold highlights on hardware. Lustrous, saturated, exquisite, polished yet hand illustrated. Carefully follow the individual iconic shapes of the actual models with realistic detail. No invented logos, no extraneous lettering or decoration, no people, no floating straps or packaging, no repeated objects.
+Row ONE left to right: (1) Givenchy Antigona classical structured medium black leather bag geometric sides two short top handles pentagonal flat patch, (2) Chaumet iconic Josephine Aigrette rose gold tiara-shaped V ring with a pear shape diamond in the center and tiny pavé diamonds on the band, (3) Rimowa Original Cabin silver aluminum ribbed rolling suitcase with four wheels, standing upright, (4) one Hublot Big Bang Original black dial chronograph watch with thick rose gold bezel and six screws, black rubber wrist strap curved back.
+Row TWO left to right: (1) Chloé Paddington 2005 toffee brown slouchy leather handbag with brass padlock front and center, two short handles; (2) Panerai Luminor Marina with a large cushion case, distinctive side crown guard, black dial and brown leather strap curved back, (3) A. Lange &amp; Söhne Lange 1 watch round rose gold case with silver dial big date aperture at 1 o'clock, offset hours sundial on left, brown strap curved back (4) a single Alaïa black mesh fishnet ballet flat Mary Jane with black leather buckle strap.
+Row THREE left to right: (1) Giorgio Armani impeccably tailored, soft-shouldered, elegant taupe silk double breasted blazer worn by invisible mannequin, (2) Dolce &amp; Gabbana Sicily medium rigid top handle satchel handbag in bright red leather with flap and gold metal plaque, (3) Brunello Cucinelli oatmeal cream cashmere round neck sweater, elegant slightly folded sleeves, (4) one Ralph Lauren Polo classic heritage short sleeved cotton white collared polo shirt with tiny navy horseman embroidered on left chest. No people.
+</pre></details></details>
+</main><dialog id="info" aria-labelledby="nam"><form method="dialog"><button aria-label="关闭">×</button></form><div id="details"></div></dialog>
+<script>const brands=[{"id":"101","c":0,"cn":"路易威登","en":"Louis Vuitton","what":"Speedy 枕头包","tip":"老花帆布，配一对短手柄","g":0,"links":[["b",3,"硬箱与Speedy手袋"],["a",2,"成衣系列"],["s",2,"LV Trainer运动鞋"],["p",2,"Ombre Nomade香水"],["w",1,"Tambour腕表"],["j",1,"Idylle Blossom珠宝"],["t",2,"Monogram围巾"]]},{"id":"102","c":0,"cn":"迪奥","en":"Dior","what":"Lady Dior 戴妃包","tip":"藤格纹与字母吊饰","g":0,"links":[["a",3,"Bar套装与高级定制"],["b",3,"Lady Dior手袋"],["p",3,"真我与旷野香水"],["m",3,"烈艳蓝金唇膏"],["s",2,"J’adior露跟鞋"],["j",2,"Rose des Vents珠宝"],["w",1,"Dior Grand Bal腕表"]]},{"id":"103","c":0,"cn":"罗意威","en":"Loewe","what":"Puzzle 几何包","tip":"多块皮革拼出折纸感","g":0,"links":[["b",3,"Puzzle与Hammock手袋"],["a",2,"成衣"],["s",1,"Flow运动鞋"],["p",2,"LOEWE 001香水"],["h",1,"植物香氛蜡烛"]]},{"id":"104","c":0,"cn":"思琳","en":"Celine","what":"Triomphe 凯旋门包","tip":"金属扣像两枚相扣的 C","g":0,"links":[["b",3,"Triomphe手袋"],["a",2,"成衣"],["s",2,"Triomphe乐福鞋"],["t",2,"太阳镜"],["p",1,"Parade香水"]]},{"id":"105","c":0,"cn":"芬迪","en":"Fendi","what":"Baguette 法棍包","tip":"横长包身，正好夹在腋下","g":0,"links":[["b",3,"Baguette与Peekaboo手袋"],["a",2,"皮草与成衣"],["s",1,"Fendi运动鞋"],["t",2,"FF围巾"]]},{"id":"601","c":0,"cn":"纪梵希","en":"Givenchy","what":"Antigona 手袋","tip":"硬挺轮廓与五角形皮标","g":0,"links":[["a",3,"高级定制"],["b",3,"Antigona手袋"],["p",2,"心无禁忌香水"],["m",2,"四宫格散粉"],["s",1,"Shark Lock靴"]]},{"id":"603","c":0,"cn":"日默瓦","en":"Rimowa","what":"Original 铝镁合金箱","tip":"箱面有平行的纵向沟槽","g":0,"links":[["b",3,"Original行李箱"]]},{"id":"106","c":1,"cn":"诺悠翩雅","en":"Loro Piana","what":"Summer Walk 便鞋","tip":"白底配绒面，品牌也做羊绒","g":0,"links":[["a",3,"羊绒成衣"],["t",3,"羊绒围巾"],["s",3,"Summer Walk便鞋"],["b",2,"Bale手袋"],["h",1,"羊绒毯"]]},{"id":"109","c":2,"cn":"蒂芙尼","en":"Tiffany & Co.","what":"Tiffany Setting 钻戒","tip":"六爪托起一颗圆钻","g":0,"links":[["j",3,"六爪钻戒与T系列"],["w",1,"Atlas腕表"],["h",2,"Tiffany餐瓷"],["p",1,"同名香水"]]},{"id":"110","c":2,"cn":"宝格丽","en":"Bvlgari","what":"Serpenti 灵蛇手镯","tip":"金属鳞片环绕手腕","g":0,"links":[["j",3,"Serpenti与B.zero1珠宝"],["w",3,"Serpenti与Octo腕表"],["p",2,"大吉岭茶香氛"],["b",2,"Serpenti手袋"]]},{"id":"602","c":2,"cn":"尚美巴黎","en":"Chaumet","what":"Joséphine 白鹭戒指","tip":"梨形钻石像冠冕的尖顶","g":0,"links":[["j",3,"Joséphine与Bee系列"],["w",2,"珠宝腕表"]]},{"id":"111","c":3,"cn":"泰格豪雅","en":"TAG Heuer","what":"Monaco 摩纳哥腕表","tip":"方形表壳里的计时小盘","g":0,"links":[["w",3,"Monaco与Carrera腕表"]]},{"id":"604","c":3,"cn":"宇舶表","en":"Hublot","what":"Big Bang 腕表","tip":"表圈上有六枚螺丝","g":0,"links":[["w",3,"Big Bang腕表"]]},{"id":"107","c":4,"cn":"娇兰","en":"Guerlain","what":"Shalimar 一千零一夜","tip":"扇形蓝瓶盖，琥珀香调","g":0,"links":[["p",3,"Shalimar香水"],["m",3,"帝皇蜂姿与幻彩流星"]]},{"id":"108","c":4,"cn":"梵诗柯香","en":"Maison Francis Kurkdjian","what":"Baccarat Rouge 540","tip":"与巴卡拉合作的晶红香水","g":0,"links":[["p",3,"Baccarat Rouge 540香水"],["h",1,"香氛蜡烛"]]},{"id":"112","c":6,"cn":"酩悦","en":"Moët & Chandon","what":"Impérial Brut 香槟","tip":"金色瓶颈上的黑色领结","g":0,"links":[["v",3,"Impérial香槟"]]},{"id":"201","c":0,"cn":"古驰","en":"Gucci","what":"Jackie 1961 手袋","tip":"弧形包身配活塞式搭扣","g":1,"links":[["b",3,"Jackie与竹节包"],["a",3,"成衣"],["s",3,"马衔扣乐福鞋"],["p",2,"Bloom花悦香水"],["j",1,"Link to Love珠宝"],["w",1,"G-Timeless腕表"],["t",2,"双G腰带"],["m",1,"唇膏"]]},{"id":"202","c":0,"cn":"圣罗兰","en":"Saint Laurent","what":"Le 5 à 7 腋下包","tip":"竖排 YSL 字母兼作搭扣","g":1,"links":[["b",3,"Le 5 à 7手袋"],["a",3,"Le Smoking吸烟装"],["s",2,"Opyum高跟鞋"],["p",3,"自由之水香水"],["m",3,"明彩笔与唇膏"],["t",1,"太阳镜"]]},{"id":"203","c":0,"cn":"葆蝶家","en":"Bottega Veneta","what":"Andiamo 手袋","tip":"编织皮革配金属绳结","g":1,"links":[["b",3,"Andiamo与Jodie手袋"],["s",2,"Lido凉鞋"],["a",2,"成衣"],["j",1,"Drop耳环"]]},{"id":"204","c":0,"cn":"巴黎世家","en":"Balenciaga","what":"Le City 机车包","tip":"铆钉与长皮穗拉链","g":1,"links":[["a",3,"廓形外套"],["s",3,"Triple S运动鞋"],["b",3,"Le City机车包"],["t",1,"太阳镜"]]},{"id":"205","c":2,"cn":"宝诗龙","en":"Boucheron","what":"Quatre 戒指","tip":"四道纹饰叠成一枚宽戒","g":1,"links":[["j",3,"Quatre与Serpent Bohème珠宝"],["w",1,"Reflet腕表"]]},{"id":"206","c":2,"cn":"宝曼兰朵","en":"Pomellato","what":"Nudo 彩宝戒指","tip":"圆角方形彩石，镶爪隐蔽","g":1,"links":[["j",3,"Nudo彩宝戒指"]]},{"id":"207","c":2,"cn":"麒麟","en":"Qeelin","what":"Wulu 葫芦吊坠","tip":"把吉祥葫芦做成珠宝","g":1,"links":[["j",3,"Wulu葫芦珠宝"]]},{"id":"208","c":5,"cn":"基诺里","en":"Ginori 1735","what":"Oriente Italiano 茶杯","tip":"粉瓷上的蓝色花枝","g":1,"links":[["h",3,"Oriente Italiano餐瓷"]]},{"id":"209","c":2,"cn":"卡地亚","en":"Cartier","what":"LOVE 手镯","tip":"螺钉纹沿着手镯排成一圈","g":2,"links":[["j",3,"LOVE与Trinity珠宝"],["w",3,"Tank与Santos腕表"],["b",1,"Panthère手袋"],["p",1,"La Panthère香水"],["t",1,"太阳镜"]]},{"id":"210","c":2,"cn":"梵克雅宝","en":"Van Cleef & Arpels","what":"Alhambra 四叶吊坠","tip":"金珠滚边勾出四片圆叶","g":2,"links":[["j",3,"Alhambra珠宝"],["w",2,"诗意复杂功能腕表"],["p",1,"Collection Extraordinaire香水"]]},{"id":"211","c":2,"cn":"布契拉提","en":"Buccellati","what":"Macri 手镯","tip":"细密刻纹让黄金像丝绸","g":2,"links":[["j",3,"Macri珠宝"],["h",2,"银质餐具"],["w",1,"珠宝腕表"]]},{"id":"212","c":2,"cn":"伯爵","en":"Piaget","what":"Possession 戒指","tip":"外圈可以绕着指尖转动","g":2,"links":[["j",3,"Possession珠宝"],["w",3,"Polo与Altiplano腕表"]]},{"id":"301","c":3,"cn":"积家","en":"Jaeger-LeCoultre","what":"Reverso 翻转腕表","tip":"长方形表壳可以翻面","g":2,"links":[["w",3,"Reverso翻转腕表"]]},{"id":"302","c":3,"cn":"江诗丹顿","en":"Vacheron Constantin","what":"Overseas 纵横四海","tip":"表圈取意于马耳他十字","g":2,"links":[["w",3,"Overseas腕表"]]},{"id":"303","c":3,"cn":"万国表","en":"IWC Schaffhausen","what":"葡萄牙系列计时腕表","tip":"上下排列的两个小表盘","g":2,"links":[["w",3,"葡萄牙系列腕表"]]},{"id":"607","c":3,"cn":"朗格","en":"A. Lange & Söhne","what":"LANGE 1 腕表","tip":"偏心表盘配大日历窗","g":2,"links":[["w",3,"LANGE 1腕表"]]},{"id":"606","c":3,"cn":"沛纳海","en":"Panerai","what":"Luminor 庐米诺腕表","tip":"表冠外侧有拱形护桥","g":2,"links":[["w",3,"Luminor腕表"]]},{"id":"304","c":5,"cn":"万宝龙","en":"Montblanc","what":"大班系列钢笔","tip":"黑色笔身，帽顶嵌白色星徽","g":2,"links":[["h",3,"大班钢笔"],["b",2,"大班系列皮具"],["w",2,"冰川系列腕表"],["p",1,"Explorer香水"]]},{"id":"605","c":0,"cn":"蔻依","en":"Chloé","what":"Paddington 锁头包","tip":"柔软包身挂一把大锁","g":2,"links":[["b",3,"Paddington手袋"],["a",3,"成衣"],["p",2,"同名香水"],["s",2,"Lauren芭蕾鞋"]]},{"id":"608","c":1,"cn":"阿莱亚","en":"Alaïa","what":"网眼芭蕾平底鞋","tip":"透视网面配一字扣带","g":2,"links":[["a",3,"雕塑感针织裙"],["s",3,"网眼芭蕾鞋"],["b",2,"Le Teckel手袋"]]},{"id":"305","c":0,"cn":"普拉达","en":"Prada","what":"Galleria 手袋","tip":"十字纹皮革与三角徽标","g":3,"links":[["b",3,"Galleria与尼龙包"],["a",3,"成衣"],["s",2,"Monolith厚底鞋"],["p",2,"Paradoxe香水"],["m",1,"唇膏"],["t",2,"太阳镜"]]},{"id":"306","c":1,"cn":"缪缪","en":"Miu Miu","what":"缎面芭蕾舞鞋","tip":"浅口鞋面横跨一条松紧带","g":3,"links":[["a",3,"百褶短裙"],["s",3,"缎面芭蕾鞋"],["b",3,"Wander手袋"],["t",2,"眼镜"],["p",1,"同名香水"]]},{"id":"307","c":1,"cn":"范思哲","en":"Versace","what":"安全别针礼服","tip":"金色大别针连接开衩","g":3,"links":[["a",3,"安全别针礼服"],["b",2,"Medusa手袋"],["p",2,"晶钻香水"],["s",2,"Medusa Aevitas高跟鞋"],["h",1,"餐瓷"],["t",2,"太阳镜"]]},{"id":"308","c":1,"cn":"丘奇","en":"Church’s","what":"Consul 牛津鞋","tip":"封闭式系带，鞋头有横缝","g":3,"links":[["s",3,"Consul牛津鞋"]]},{"id":"309","c":3,"cn":"欧米茄","en":"Omega","what":"超霸系列月球表","tip":"表圈上有测速刻度","g":4,"links":[["w",3,"超霸与海马系列腕表"]]},{"id":"310","c":3,"cn":"宝玑","en":"Breguet","what":"那不勒斯王后腕表","tip":"蛋形表壳配偏心时分盘","g":4,"links":[["w",3,"那不勒斯王后腕表"]]},{"id":"311","c":3,"cn":"宝珀","en":"Blancpain","what":"五十噚潜水表","tip":"宽大的旋转计时表圈","g":4,"links":[["w",3,"五十噚腕表"]]},{"id":"312","c":2,"cn":"海瑞温斯顿","en":"Harry Winston","what":"Sunflower 向日葵吊坠","tip":"一圈小钻围着中央主钻","g":4,"links":[["j",3,"向日葵与Cluster珠宝"],["w",2,"Premier腕表"]]},{"id":"401","c":4,"cn":"雅诗兰黛","en":"Estée Lauder","what":"小棕瓶精华","tip":"琥珀色瓶身配滴管","g":5,"links":[["m",3,"小棕瓶与粉底液"],["p",2,"Beautiful香水"]]},{"id":"402","c":4,"cn":"海蓝之谜","en":"La Mer","what":"经典精华面霜","tip":"白色圆罐，乳霜质地丰厚","g":5,"links":[["m",3,"精华面霜"]]},{"id":"403","c":4,"cn":"祖玛珑","en":"Jo Malone London","what":"英国梨与小苍兰香水","tip":"经典透明方瓶与银色圆盖","g":5,"links":[["p",3,"英国梨与小苍兰香水"],["h",2,"香氛蜡烛"]]},{"id":"404","c":4,"cn":"汤姆福特","en":"Tom Ford","what":"黑管唇膏","tip":"方形黑管镶着金色边框","g":5,"links":[["m",3,"黑管唇膏"],["p",3,"乌木沉香与黑兰花香水"],["a",2,"西装"],["t",2,"太阳镜"]]},{"id":"405","c":0,"cn":"爱马仕","en":"Hermès","what":"Birkin 铂金包","tip":"双手柄，与单柄 Kelly 有别","g":6,"links":[["b",3,"Birkin与Kelly手袋"],["t",3,"丝巾与领带"],["s",2,"Oran凉鞋"],["a",2,"成衣"],["j",2,"锚链系列珠宝"],["w",2,"Arceau腕表"],["p",2,"大地香水"],["h",2,"餐瓷与盖毯"],["m",1,"唇膏"]]},{"id":"406","c":0,"cn":"香奈儿","en":"Chanel","what":"经典口盖包","tip":"菱格纹、双 C 扣与皮穿链","g":6,"links":[["a",3,"斜纹软呢套装"],["b",3,"经典口盖包"],["p",3,"五号香水"],["m",3,"口红与彩妆"],["w",2,"J12腕表"],["j",2,"Coco Crush珠宝"],["s",2,"双色鞋"],["t",2,"眼镜与配饰"]]},{"id":"409","c":1,"cn":"博柏利","en":"Burberry","what":"经典风衣","tip":"双排扣与格纹内衬","g":6,"links":[["a",3,"经典风衣"],["t",3,"格纹围巾"],["b",2,"Lola手袋"],["p",2,"Her香水"],["s",1,"格纹运动鞋"]]},{"id":"410","c":1,"cn":"麦丝玛拉","en":"Max Mara","what":"101801 大衣","tip":"宽驳领、落肩与双排扣","g":6,"links":[["a",3,"101801与泰迪熊大衣"],["t",2,"围巾"],["b",1,"Whitney手袋"]]},{"id":"609","c":1,"cn":"乔治·阿玛尼","en":"Giorgio Armani","what":"软结构西装","tip":"轻柔肩线，弱化硬衬","g":6,"links":[["a",3,"软结构西装"],["p",3,"寄情香水"],["m",3,"Luminous Silk粉底液"],["b",1,"La Prima手袋"]]},{"id":"611","c":1,"cn":"布鲁内洛·库奇内利","en":"Brunello Cucinelli","what":"羊绒针织衫","tip":"以柔和的中性色调见长","g":6,"links":[["a",3,"羊绒针织"],["t",2,"羊绒围巾"],["s",2,"便鞋"],["h",1,"家居用品"]]},{"id":"612","c":1,"cn":"拉夫劳伦","en":"Ralph Lauren","what":"Polo 衫","tip":"胸前绣有马球骑手","g":6,"links":[["a",3,"Polo衫"],["p",2,"Polo香水"],["h",2,"家居纺织"],["b",1,"Ricky手袋"]]},{"id":"411","c":1,"cn":"盟可睐","en":"Moncler","what":"Maya 羽绒服","tip":"亮面尼龙与横向绗缝","g":6,"links":[["a",3,"Maya羽绒服"],["s",1,"Trailgrip运动鞋"],["t",2,"针织帽"]]},{"id":"610","c":0,"cn":"杜嘉班纳","en":"Dolce & Gabbana","what":"Sicily 西西里手袋","tip":"挺括翻盖上有一枚铭牌","g":6,"links":[["a",3,"蕾丝与印花成衣"],["b",3,"Sicily手袋"],["p",2,"浅蓝香水"],["s",2,"印花高跟鞋"],["h",1,"家居餐瓷"]]},{"id":"412","c":1,"cn":"华伦天奴","en":"Valentino","what":"Rockstud 高跟鞋","tip":"细带上排列着方锥形铆钉","g":6,"links":[["a",3,"高级定制"],["s",3,"Rockstud铆钉鞋"],["b",2,"Rockstud手袋"],["p",2,"Born in Roma香水"],["m",1,"唇膏"]]},{"id":"502","c":1,"cn":"菲拉格慕","en":"Ferragamo","what":"Vara 低跟鞋","tip":"罗缎蝴蝶结配金属铭牌","g":6,"links":[["s",3,"Vara低跟鞋"],["b",2,"Hug手袋"],["t",2,"丝巾与腰带"],["a",2,"成衣"],["p",1,"Signorina香水"]]},{"id":"501","c":1,"cn":"路铂廷","en":"Christian Louboutin","what":"So Kate 红底鞋","tip":"红色鞋底与纤细高跟","g":6,"links":[["s",3,"So Kate红底鞋"],["b",1,"Cabata手袋"],["m",2,"萝卜丁唇膏"],["p",1,"Loubiworld香水"]]},{"id":"503","c":1,"cn":"玛诺洛","en":"Manolo Blahnik","what":"Hangisi 高跟鞋","tip":"缎面鞋头配水晶方扣","g":6,"links":[["s",3,"Hangisi高跟鞋"],["b",1,"晚宴包"]]},{"id":"504","c":1,"cn":"吉米周","en":"Jimmy Choo","what":"Romy 高跟鞋","tip":"尖头浅口，图为闪粉款","g":6,"links":[["s",3,"Romy高跟鞋"],["b",2,"Bon Bon手袋"],["p",2,"I Want Choo香水"]]},{"id":"407","c":3,"cn":"劳力士","en":"Rolex","what":"Datejust 日志型","tip":"日历窗上有小窗凸透镜","g":6,"links":[["w",3,"日志型与潜航者腕表"]]},{"id":"408","c":3,"cn":"百达翡丽","en":"Patek Philippe","what":"Nautilus 鹦鹉螺","tip":"表壳轮廓取自船舷窗","g":6,"links":[["w",3,"鹦鹉螺与Calatrava腕表"]]},{"id":"505","c":3,"cn":"爱彼","en":"Audemars Piguet","what":"Royal Oak 皇家橡树","tip":"八角表圈上有八枚螺丝","g":6,"links":[["w",3,"皇家橡树腕表"]]},{"id":"506","c":2,"cn":"萧邦","en":"Chopard","what":"Happy Diamonds 吊坠","tip":"钻石可在两层镜片间滑动","g":6,"links":[["j",3,"Happy Diamonds珠宝"],["w",3,"Happy Sport与L.U.C腕表"],["p",1,"Wish香水"]]},{"id":"507","c":2,"cn":"御木本","en":"Mikimoto","what":"Akoya 珍珠项链","tip":"以海水养殖珍珠闻名","g":6,"links":[["j",3,"Akoya珍珠项链"]]},{"id":"508","c":2,"cn":"格拉夫","en":"Graff","what":"Butterfly 蝴蝶吊坠","tip":"用不同切形的钻石拼出蝶翼","g":6,"links":[["j",3,"Butterfly珠宝"],["w",1,"珠宝腕表"]]},{"id":"511","c":4,"cn":"莱珀妮","en":"La Prairie","what":"鱼子精华琼贵紧致面霜","tip":"拜尔斯道夫集团旗下","g":6,"links":[["m",3,"鱼子精华面霜"]]},{"id":"512","c":4,"cn":"肌肤之钥","en":"Clé de Peau Beauté","what":"La Crème 金致乳霜","tip":"资生堂集团旗下","g":6,"links":[["m",3,"金致乳霜与彩妆"]]},{"id":"510","c":5,"cn":"蒂普提克","en":"Diptyque","what":"Baies 浆果香氛蜡烛","tip":"黑醋栗与玫瑰的气息","g":6,"links":[["h",3,"Baies香氛蜡烛"],["p",3,"檀道与杜桑香水"]]},{"id":"509","c":5,"cn":"巴卡拉","en":"Baccarat","what":"Dahlia 大丽花水晶杯","tip":"2026 日本限定年份杯","g":6,"links":[["h",3,"水晶酒杯与吊灯"],["j",1,"水晶珠宝"]]}],groups=[["路威酩轩集团","LVMH",16,"路易威登与酩悦轩尼诗于 1987 年合并，组成 LVMH。","#711b31","#430b1e"],["开云集团","Kering",8,"古驰、圣罗兰和葆蝶家同属开云，麒麟珠宝也是同门。","#1c514b","#103833"],["历峰集团","Richemont",12,"卡地亚既做珠宝，也做腕表，经典的 Tank 坦克表就出自它家。","#233f60","#122843"],["普拉达集团","Prada Group",4,"普拉达和缪缪同属一家，范思哲于 2025 年加入。","#784035","#542724"],["斯沃琪集团","Swatch Group",4,"以制表闻名，旗下还有以钻石珠宝著称的海瑞温斯顿。","#41415e","#28273e"],["雅诗兰黛集团","Estée Lauder Companies",4,"雅诗兰黛既是集团名，也是旗下的护肤彩妆品牌。","#723350","#4b1832"],["其他知名品牌","More Maisons",24,"按品类并列，品牌分属不同公司。爱马仕由创始家族控股。","#632034","#3e0e20"]];
+const el=x=>document.getElementById(x),menu=['','延伸','重要','招牌']
+const keys={
+ s:['鞋履','#a74328'],a:['成衣','#863553'],t:['配饰','#927012'],b:['箱包','#982342'],
+ p:['香水','#794386'],m:['护肤彩妆','#b54571'],j:['珠宝','#076859'],w:['腕表','#2b5086'],
+ h:['家居文具','#7f5536'],v:['香槟','#a26a00']
+}
+const ids=Object.keys(keys),alias={101:' LV 路易斯威登',406:' 小香 双C 口盖包 CF',203:' BV ',202:' YSL ',210:' VCA 四叶草',407:' 劳 绿水鬼',408:' PP ',505:' AP ',512:' CPB ',108:' MFK ',405:' 爱马士 H ',102:' CD 迪奥',104:' 赛琳',609:' 阿玛尼',404:' TF ',501:' CL 萝卜丁',105:' FF ',110:' 宝格丽 BVLGARI',204:' 巴黎世家',506:' 肖邦'}
+const relations={405:'爱马仕创始家族控股。',407:'独立的瑞士制表品牌。',408:'由斯登家族经营的瑞士制表品牌。',412:'Mayhoola 持股 70%，开云集团持股 30%。',511:'拜尔斯道夫集团旗下。',512:'资生堂集团旗下。',504:'Capri Holdings 旗下。',411:'Moncler 集团旗下，与 Stone Island 同属一个集团。',509:'巴卡拉与梵诗柯香合作推出晶红 540 香水。',108:'梵诗柯香为巴卡拉创立 250 周年推出晶红 540 香水。',305:'Prada 美妆由欧莱雅获授权开发和销售。'}
+let mode='flow',charts=[]
+for(const k of ids) el('cats').add(new Option(keys[k][0],k))
+if(location.hash==='#poster')document.body.className='poster'
+const art=o=>{let i=+o.id.slice(1)-1;return '<div class="pic s'+o.id[0]+'" style="background-position:'+((i%4)/3*100)+'% '+Math.floor(i/4)*50+'%"></div>'}
+const brand=o=>art(o)+'<span class="brandtxt"><b class="'+(o.cn.length>6?'long':'')+'">'+o.cn+'</b><i class="'+(o.en.length>20?'long':'')+'">'+o.en+'</i><small>'+o.what+'</small></span>'
+const clean=s=>s.normalize('NFD').replace(/[\u0300-\u036f\s.·’'-]/g,'').toLowerCase()
+function detail(o,key){
+ const dest=el('details')
+ dest.innerHTML='<div class="org">'+(o.g<6?groups[o.g][0]+' · '+groups[o.g][1]:'其他知名品牌')+'</div>'+art(o)+'<h2 id="nam">'+o.cn+' · '+o.en+'</h2><p><strong>'+o.what+'</strong><br>'+o.tip+'</p>'
+ const ls=o.links.filter(e=>!key||e[0]===key)
+ for(const [k,n,x] of ls){
+ const b=document.createElement('button')
+ b.innerHTML='<b style="color:'+keys[k][1]+'">'+keys[k][0]+'</b><span>'+menu[n]+'</span><div>'+x+' ›</div>';b.setAttribute('aria-label','比较'+keys[k][0]+'品牌，'+x);b.onclick=()=>{el('info').close();category(k)};dest.append(b)
+ }
+ if(key){let more=document.createElement('button');more.textContent='查看全部品类';more.style.display='block';more.style.textAlign='center';more.onclick=()=>detail(o);dest.append(more)}
+ const note=document.createElement('div');note.className='other';note.textContent=(relations[o.id]||'')+' 分档为编辑判断。点品类可查看图鉴中其他相关品牌。';dest.append(note)
+ if(!el('info').open)el('info').showModal()
+}
+el('info').onclick=e=>{if(e.target===el('info'))el('info').close()}
+function render(){
+ const q=clean(el('query').value),g=el('group').value,cat=el('cats').value,level=+el('level').value
+ const graph=el('graph');graph.replaceChildren();charts=[]
+ const short=q&&Object.entries(alias).find(([id,a])=>q.length>=2&&a.trim().split(' ').some(t=>clean(t)===q&&/^[a-z]+$/.test(q)))
+ const vs=brands.map(o=>({...o,edges:o.links.filter(([k,n])=>(!cat||k===cat)&&(mode==='book'||n>=level))})).filter(o=>o.edges.length&&(g===''||+g===o.g)&&(!short||short[0]===o.id)&&(!q||clean([o.cn,o.en,o.what,o.tip,alias[o.id]||'',...groups[o.g].slice(0,2),...o.links.map(a=>a[2])].join(' ')).includes(q)))
+ el('num').textContent=vs.length+' 个品牌'+(mode==='flow'?' · '+vs.reduce((n,x)=>n+x.edges.length,0)+' 条线':'')
+ el('flow').setAttribute('aria-pressed',mode==='flow');el('book').setAttribute('aria-pressed',mode==='book')
+ document.querySelector('.legend').hidden=mode==='book';el('level').disabled=mode==='book'
+ if(!vs.length){graph.innerHTML='<div class="empty">没有匹配的品牌。可以缩短关键词，或点「重置」查看全部。</div>';return}
+ const subsets=cat&&g===''&&mode==='flow'?[[['按品类比较',keys[cat][0],0,'',keys[cat][1],'#47192b'],vs,7]]:groups.map((a,j)=>[a,vs.filter(o=>o.g===j),j])
+ for(let [[cn,en,n,note,tint,deep],part,j] of subsets){
+ if(!part.length)continue
+ const sect=document.createElement('section');sect.style.setProperty('--accent',tint);sect.style.setProperty('--dark',deep)
+ sect.innerHTML='<div class="title"><i>'+(j===7?'◇':'0'+(j+1))+'</i><strong>'+cn+(j===7?' · '+en:'')+'</strong><em>'+(j===7?'':en)+'</em><small>'+(j===6?'分属不同公司　':'')+part.length+' 个品牌</small></div>'
+ graph.appendChild(sect)
+ const area=document.createElement('div');sect.appendChild(area)
+ if(mode==='book'){
+ area.className='cards'
+ for(let o of part){const b=document.createElement('button');b.className='card';b.innerHTML=brand(o)+'<sup>'+o.tip+'</sup>';b.onclick=()=>detail(o);area.appendChild(b)}
+ continue
+ }
+ const avg=o=>o.edges.reduce((s,[k,n])=>s+ids.indexOf(k)*n*n,0)/o.edges.reduce((s,[k,n])=>s+n*n,0)
+ part.sort((a,b)=>cat?b.edges[0][1]-a.edges[0][1]:avg(a)-avg(b))
+ const to=ids.filter(k=>part.some(o=>o.edges.some(e=>e[0]===k)))
+ area.className='graph'+(cat?' compare':'');area.innerHTML='<div class="left"></div><div class="lines"><svg xmlns="http://www.w3.org/2000/svg"></svg></div><div class="right"></div>'
+ const [left,paths,right]=area.children,edges=[]
+ const focus=(o,k)=>{paths.classList.toggle('fade',!!(o||k));for(const z of edges)z.node?.classList.toggle('hi',z.o===o||z.k===k)}
+ for(const o of part){const b=document.createElement('button');b.innerHTML=brand(o);if(cat){b.querySelector('small').textContent=o.edges[0][2];b.querySelector('i').textContent=o.g<6?groups[o.g][0]:o.en}b.onclick=()=>detail(o,cat);b.onmouseenter=()=>focus(o);b.onmouseleave=()=>focus();b.onfocus=()=>focus(o);b.onblur=()=>focus();left.appendChild(b)
+ for(const [k,n,x] of o.edges)edges.push({o,k,n,x,b})}
+ for(const rank of (cat?[3,2,1]:[0]))for(const k of to){const b=document.createElement('button'),subset=edges.filter(e=>e.k===k&&(!rank||rank===e.n));if(!subset.length)continue;if(cat){b.style.gridRow='span '+subset.length;if(subset.length<=5)b.style.alignItems='center'};b.style.setProperty('--c',keys[k][1]);b.innerHTML='<span><b>'+(cat?menu[rank]:keys[k][0])+'</b><small>'+subset.length+' 家品牌</small></span>';b.onclick=()=>{if(cat){el('cats').value='';render();home()}else category(k)}
+ b.onmouseenter=()=>{if(cat){paths.classList.add('fade');for(const e of edges)e.node?.classList.toggle('hi',e.n===rank)}else focus(null,k)};b.onmouseleave=()=>focus();b.onfocus=()=>focus(null,k);b.onblur=()=>focus();right.appendChild(b)
+ subset.forEach(z=>z.target=b)}
+ charts.push({left,right,paths,edges,focus})
+ }
+ draw()
+}
+function draw(){
+ for(const {left,right,paths,edges,focus} of charts){
+ const svg=paths.firstChild,box=paths.getBoundingClientRect(),W=box.width,small=innerWidth<=720
+ svg.replaceChildren()
+ const gap=small?.8:1.6,thick=small?[0,1.1,3,5.9]:[0,2.25,6,11.7]
+ let scale=1
+ const slots=[]
+ for(const side of [left,right])for(const button of side.children){
+ const l=side===left,subset=edges.filter(e=>l?e.b===button:e.target===button),r=button.getBoundingClientRect()
+ if(l)subset.sort((a,b)=>ids.indexOf(a.k)-ids.indexOf(b.k))
+ const len=subset.reduce((n,e)=>n+thick[e.n]+gap,0)-gap
+ scale=Math.min(scale,(r.height-8)/len)
+ slots.push({l,button,subset,len,cy:r.top-box.top+r.height/2})
+ }
+ for(const {l,button,subset,len,cy} of slots){
+ let y=cy-len*scale/2;button.style.setProperty('--height',len*scale+'px')
+ for(const e of subset){e.w=thick[e.n]*scale;e[l?'start':'end']=y+e.w/2;y+=e.w+gap*scale}
+ }
+ for(const e of edges.slice().sort((a,b)=>b.n-a.n)){
+ const node=document.createElementNS('http://www.w3.org/2000/svg','path')
+ node.setAttribute('d','M0 '+e.start+' C'+W*.44+' '+e.start+' '+W*.56+' '+e.end+' '+W+' '+e.end)
+ node.setAttribute('stroke',keys[e.k][1]);node.setAttribute('stroke-width',e.w);node.setAttribute('fill','none');node.setAttribute('opacity',e.n===3?.75:e.n===2?.6:.58)
+ const title=document.createElementNS('http://www.w3.org/2000/svg','title')
+ title.textContent=e.o.cn+' · '+keys[e.k][0]+'（'+menu[e.n]+'） '+e.x
+ node.append(title);node.onclick=()=>detail(e.o,e.k);node.onmouseenter=()=>{paths.classList.add('fade');node.classList.add('hi')};node.onmouseleave=()=>focus()
+ svg.append(node);e.node=node
+ }
+ }
+}
+function category(k){el('cats').value=k;el('group').value='';el('query').value='';el('level').value='1';mode='flow';render();home()}
+function home(){if(scrollY>document.querySelector('header').offsetHeight)scrollTo(0,document.querySelector('header').offsetHeight)}
+function clearFilters(){for(let id of ['query','cats','group'])el(id).value='';el('level').value='1';render();home()}
+el('clear').onclick=clearFilters
+for(let id of ['cats','group','level','query'])el(id).oninput=()=>{render();home()}
+for(let id of ['flow','book'])el(id).onclick=()=>{mode=id;render();home()}
+window.addEventListener('resize',draw);render();document.fonts.ready.then(draw)
+</script>
+</body></html>
