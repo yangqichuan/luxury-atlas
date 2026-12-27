@@ -1134,7 +1134,7 @@ body[data-view='archive'] {
 .mast #book:hover:after {
   transform: scaleX(1);
 }
-.mast:has([data-chapter='exhibit'][aria-current]) {
+body[data-view="tour"]:has(#crystal:not([hidden])) .mast:not(:has([aria-current])) {
   background: #0e1d29;
   color: #fbf7ec;
   border-color: #ffffff25;

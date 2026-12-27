@@ -239,7 +239,7 @@
     '509h': [163, 163, 51, 54, 1.041],
     '509j': [92, 121, 50, 51, 1.004],
   }
-  const [glass, story, index, duo] = root.querySelectorAll('.la')
+  const [edition, glass, story, index, duo] = ['exhibit', 'crystal', 'story', 'index', 'compare'].map(el)
   const book = Object.fromEntries(brands.map((b) => [b.id, b])),
     levels = ['', '延伸', '重要', '招牌']
   const groupEN = ['LVMH', 'Kering', 'Richemont', 'Prada Group', 'Swatch Group', 'Estée Lauder', 'A–Z']
@@ -487,6 +487,7 @@
       '</h1><div class="line">' +
       escape(detail) +
       '</div>' +
+      annual.summary(b.id + k) +
       button('zoom', 1, close + (s.zoom ? '　−' : '　＋'), 'inspect-zoom', press(s.zoom)) +
       jumpLinks(b.id + k, 'story') +
       '</div>' +
@@ -718,7 +719,9 @@
         escape(title) +
         '</h2><div class="readline">' +
         escape(desc) +
-        '</div><div class="level"><i>' +
+        '</div>' +
+        annual.summary(v.id + k) +
+        '<div class="level"><i>' +
         cats[k] +
         '</i><b>' +
         levels[v.items[k][0]] +
@@ -781,6 +784,7 @@
     return (
       '<div class="jumpLinks">' +
       button('inspect', sku, '查看详情', '', aria('查看详情 · ' + photos[sku].title)) +
+      (sku === '509h' && source !== 'exhibit' ? '<a href="#crystal">3D 看杯型 ↗</a>' : '') +
       forward +
       '</div>'
     )
@@ -949,400 +953,407 @@
       renderAll()
     }
   }).observe(root)
-  const links = [
-    [
-      '看切面',
-      '509h',
-      '巴卡拉　/　水晶器皿',
-      'Dahlia · 大丽花',
-      '杯壁的斜切面像交错的花瓣。切到实拍，还能看到杯底的年份和落在桌上的花影。',
-    ],
-    [
-      '同品牌',
-      '509j',
-      '巴卡拉　/　珠宝',
-      '红色心形水晶吊坠',
-      '从杯壁到吊坠，巴卡拉把同一种材料用在了餐桌和首饰上。',
-    ],
-    [
-      '同品类',
-      '208h',
-      '基诺里　/　开云集团',
-      'Oriente Italiano',
-      '同样是杯子，巴卡拉用切面折射光，基诺里用蓝色花枝衬托粉色的瓷面。',
-    ],
-    [
-      '跨界合作',
-      '108p',
-      '梵诗柯香　/　路威酩轩集团',
-      'Baccarat Rouge 540',
-      '调香师 Francis Kurkdjian 为巴卡拉创立 250 周年调制了这款香水。后来，它成为梵诗柯香的常规作品。',
-    ],
-  ]
-  glass.innerHTML =
-    '<div class="la-frame"><div class="dark">' +
-    '<div class="show"><div class="bio"><div class="eyebrow">Dahlia &nbsp; / &nbsp; 2026</div><h1>Baccarat</h1><h2>巴卡拉 · 大丽花水晶杯</h2><p class="bill">层叠的切面，在杯底开出一朵花。</p><div class="orient" aria-label="水晶杯视角"></div></div>' +
-    '<div class="scene" data-photo><div class="shadow"></div><canvas aria-label="可转动的杯型与切面示意"></canvas><img class="original" alt="杯底年份与花瓣投影的俯视实拍" src="' +
-    pic.top +
-    '"><div class="guide" aria-live="polite">俯视实拍</div></div></div></div>' +
-    '<div class="connections"><div class="selector"><i class="mark">Autour de l’objet</i><nav aria-label="单品关系"></nav></div><div class="exhibit" aria-live="polite"></div></div><div class="fine"><span>水晶器皿　 /　高 8.5 cm　口径 9.6 cm</span><i>Baccarat · 2026</i></div></div>'
-  const zone = glass.querySelector('.scene'),
-    canvas = zone.querySelector('canvas'),
-    tip = zone.querySelector('.guide'),
-    views = glass.querySelector('.orient')
-  const clamp = (n, l, h) => Math.max(l, Math.min(h, n))
-  let drawGlass = null,
-    unavailable = false
-  function topic() {
-    if (!links[s.topic]) s.topic = 0
-    const [, sku, line, model, desc] = links[s.topic],
-      b = book[sku.slice(0, 3)]
-    glass.querySelector('nav').innerHTML = links
-      .map((a, i) => button('topic', i, a[0], '', press(s.topic === i)))
-      .join('')
-    glass.querySelector('.exhibit').innerHTML =
-      button('inspect', sku, photo(b, sku[3]), 'still', aria('查看' + b.cn + ' · ' + model)) +
-      '<div><div class="sub"><b>' +
-      line +
-      '</b></div><h3>' +
-      model +
-      '</h3><p>' +
-      desc +
-      '</p>' +
-      jumpLinks(sku, 'exhibit') +
-      '</div>'
-  }
-  function pose() {
-    const showPhoto = s.scene === 2 || !drawGlass
-    zone.toggleAttribute('data-photo', showPhoto)
-    tip.textContent = showPhoto ? '俯视实拍' : '拖动旋转　·　3D 切面示意'
-    views.innerHTML = unavailable
-      ? '<span class="sub" style="color:#dededf">实拍赏析</span>'
-      : ['侧看', '俯看', '实拍'].map((v, i) => button('scene', i, v, '', press(i === s.scene))).join('')
-    if (!showPhoto) drawGlass()
-  }
-  topic()
-  pose()
-  let dragging = null,
-    frame = 0
-  const limited = matchMedia('(prefers-reduced-motion:reduce)')
-  function aim(which) {
-    cancelAnimationFrame(frame)
-    s.scene = which
-    if (which === 2) {
-      pose()
-      return
+  annual.mount(edition, (id) => photo(book[id.slice(0, 3)], id[3]), addHeart)
+  let studioReady = false
+  // Only request the photo, renderer and model when the crystal study is opened.
+  function openStudio() {
+    if (studioReady) return
+    studioReady = true
+    const links = [
+      [
+        '看切面',
+        '509h',
+        '巴卡拉　/　水晶器皿',
+        'Dahlia · 大丽花',
+        '杯壁的斜切面像交错的花瓣。切到实拍，还能看到杯底的年份和落在桌上的花影。',
+      ],
+      [
+        '同品牌',
+        '509j',
+        '巴卡拉　/　珠宝',
+        '红色心形水晶吊坠',
+        '从杯壁到吊坠，巴卡拉把同一种材料用在了餐桌和首饰上。',
+      ],
+      [
+        '同品类',
+        '208h',
+        '基诺里　/　开云集团',
+        'Oriente Italiano',
+        '同样是杯子，巴卡拉用切面折射光，基诺里用蓝色花枝衬托粉色的瓷面。',
+      ],
+      [
+        '跨界合作',
+        '108p',
+        '梵诗柯香　/　路威酩轩集团',
+        'Baccarat Rouge 540',
+        '调香师 Francis Kurkdjian 为巴卡拉创立 250 周年调制了这款香水。后来，它成为梵诗柯香的常规作品。',
+      ],
+    ]
+    glass.innerHTML =
+      '<div class="la-frame"><div class="dark">' +
+      '<div class="show"><div class="bio"><div class="eyebrow">Dahlia &nbsp; / &nbsp; 2026</div><h1>Baccarat</h1><h2>巴卡拉 · 大丽花水晶杯</h2><p class="bill">层叠的切面，在杯底开出一朵花。</p><div class="orient" aria-label="水晶杯视角"></div></div>' +
+      '<div class="scene" data-photo><div class="shadow"></div><canvas aria-label="可转动的杯型与切面示意"></canvas><img class="original" alt="杯底年份与花瓣投影的俯视实拍" src="' +
+      pic.top +
+      '"><div class="guide" aria-live="polite">俯视实拍</div></div></div></div>' +
+      '<div class="connections"><div class="selector"><i class="mark">Autour de l’objet</i><nav aria-label="单品关系"></nav></div><div class="exhibit" aria-live="polite"></div></div><div class="fine"><span>水晶器皿　 /　高 8.5 cm　口径 9.6 cm</span><i>Baccarat · 2026</i></div></div>'
+    const zone = glass.querySelector('.scene'),
+      canvas = zone.querySelector('canvas'),
+      tip = zone.querySelector('.guide'),
+      views = glass.querySelector('.orient')
+    const clamp = (n, l, h) => Math.max(l, Math.min(h, n))
+    let drawGlass = null,
+      unavailable = false
+    function topic() {
+      if (!links[s.topic]) s.topic = 0
+      const [, sku, line, model, desc] = links[s.topic],
+        b = book[sku.slice(0, 3)]
+      glass.querySelector('nav').innerHTML = links
+        .map((a, i) => button('topic', i, a[0], '', press(s.topic === i)))
+        .join('')
+      glass.querySelector('.exhibit').innerHTML =
+        button('inspect', sku, photo(b, sku[3]), 'still', aria('查看' + b.cn + ' · ' + model)) +
+        '<div><div class="sub"><b>' +
+        line +
+        '</b></div><h3>' +
+        model +
+        '</h3><p>' +
+        desc +
+        '</p>' +
+        jumpLinks(sku, 'exhibit') +
+        '</div>'
     }
-    const target = which === 0 ? 0.18 : 1.555,
-      init = s.tilt,
-      base = s.turn,
-      t0 = performance.now()
+    function pose() {
+      const showPhoto = s.scene === 2 || !drawGlass
+      zone.toggleAttribute('data-photo', showPhoto)
+      tip.textContent = showPhoto ? '俯视实拍' : '拖动旋转　·　3D 切面示意'
+      views.innerHTML = unavailable
+        ? '<span class="sub" style="color:#dededf">实拍赏析</span>'
+        : ['侧看', '俯看', '实拍'].map((v, i) => button('scene', i, v, '', press(i === s.scene))).join('')
+      if (!showPhoto && zone.clientWidth) drawGlass()
+    }
+    topic()
     pose()
-    function step(t) {
-      const u = limited.matches ? 1 : clamp((t - t0) / 660, 0, 1),
-        w = u * u * (3 - 2 * u)
-      s.tilt = init + (target - init) * w
-      s.turn = base + 0.46 * w
-      drawGlass?.()
-      if (u < 1) frame = requestAnimationFrame(step)
-      else canvas.dataset.view = String(which)
-    }
-    step(t0)
-  }
-  glass.addEventListener('click', (e) => {
-    const t = e.target.closest('button')
-    if (!t || !['scene', 'topic'].includes(t.dataset.go)) return
-    const i = Number(t.dataset.value)
-    if (t.dataset.go === 'scene') aim(i)
-    if (t.dataset.go === 'topic') {
-      s.topic = i
-      topic()
-    }
-    if (!e.detail)
-      glass
-        .querySelector('[data-go="' + t.dataset.go + '"][data-value="' + i + '"]')
-        ?.focus({ preventScroll: true })
-  })
-  canvas.addEventListener('webglcontextlost', () => {
-    unavailable = true
-    drawGlass = null
-    zone.dataset.photo = ''
-    pose()
-  })
-  canvas.addEventListener('pointerdown', (e) => {
-    cancelAnimationFrame(frame)
-    canvas.setPointerCapture(e.pointerId)
-    dragging = [e.clientX, e.clientY, s.turn, s.tilt]
-  })
-  canvas.addEventListener('pointermove', (e) => {
-    if (!dragging) return
-    s.turn = dragging[2] + (e.clientX - dragging[0]) * 0.012
-    s.tilt = clamp(dragging[3] + (e.clientY - dragging[1]) * 0.009, 0.01, Math.PI / 2)
-    const idx = s.tilt > 0.9 ? 1 : 0
-    if (s.scene !== idx) {
-      s.scene = idx
+    let dragging = null,
+      frame = 0
+    const limited = matchMedia('(prefers-reduced-motion:reduce)')
+    function aim(which) {
+      cancelAnimationFrame(frame)
+      s.scene = which
+      if (which === 2) {
+        pose()
+        return
+      }
+      const target = which === 0 ? 0.18 : 1.555,
+        init = s.tilt,
+        base = s.turn,
+        t0 = performance.now()
       pose()
-    } else drawGlass?.()
-  })
-  canvas.addEventListener('lostpointercapture', () => {
-    if (dragging) {
-      dragging = null
-    }
-  })
-  new ResizeObserver(() => {
-    if (s.scene !== 2 && zone.clientWidth) drawGlass?.()
-  }).observe(zone)
-
-  /* Glass studio. The open tumbler is lathed in rings with staggered rows of bevels. */
-  const vertexCode = [
-    'uniform vec2 spin; uniform vec3 frameScale;',
-    'varying vec3 P; varying vec3 N; varying float cut;varying float flatBase;',
-    'vec3 rot(vec3 v){float a=spin.x,b=spin.y;float z=v.z*cos(a)-v.x*sin(a);return vec3(v.x*cos(a)+v.z*sin(a),v.y*cos(b)-z*sin(b),v.y*sin(b)+z*cos(b));}',
-    'void main(){P=rot(position);N=rot(normal);cut=uv.x;flatBase=smoothstep(.83,.99,abs(normal.y));float q=1.-P.z*.128;gl_Position=vec4(P.xy*frameScale.xy+vec2(0.,frameScale.z*q),-P.z*.4,q);}',
-  ].join(' ')
-  const fragmentCode = [
-    'varying vec3 P;varying vec3 N;varying float cut;varying float flatBase;',
-    'vec3 room(vec3 d){',
-    'float f=atan(d.x,d.z), altitude=d.y;',
-    'vec3 sky=mix(vec3(.026,.07,.10),vec3(.69,.82,.89),smoothstep(-.94,1.,altitude));',
-    'float band=abs(sin(f*2.0+.45+altitude*.4));',
-    'float wall=smoothstep(.29,.32,band)*(1.-smoothstep(.68,.74,band));',
-    'sky*=.2+.76*wall;sky+=vec3(.94,1.,1.08)*pow(max(0.,cos(f*3.+altitude*.31)),39.);',
-    'sky+=vec3(1.15,1.04,.94)*smoothstep(.84,.86,band)*(1.-smoothstep(.965,.99,band))*smoothstep(-.91,-.45,altitude);',
-    'sky+=vec3(1.1,1.1,1.1)*exp(-75.*abs(altitude-.22));',
-    'sky+=vec3(.73,.92,1.)*pow(abs(altitude),14.);return sky;',
-    '}',
-    'void main(){vec3 V=normalize(vec3(0.,0.,7.82)-P),n=normalize(N);',
-    'if(dot(n,V)<0.)n=-n;float grazing=pow(1.-max(dot(n,V),0.),2.7);',
-    'vec3 R=reflect(-V,n); vec3 T=refract(-V,n,.64);',
-    'vec3 refl=room(R);vec3 caustic=room(normalize(T*1.85+n*.77));',
-    'float edge=smoothstep(.48,.95,grazing);',
-    'vec3 cold=vec3(.49,.77,.88);',
-    'vec3 col=vec3(.09,.18,.25)+refl*(.61+grazing)+caustic*(.17+.42*cut);',
-    'col=mix(col,cold+.41*refl,edge*.68);',
-    'float light=max(col.r,max(col.g,col.b));float glitter=smoothstep(.55,1.22,light);',
-    'float alpha=clamp(.09+.55*grazing+.60*cut+glitter*.55,.1,.966);',
-    'col=mix(col*.70,col,glitter);gl_FragColor=vec4(col,alpha*(1.-.71*flatBase));}',
-  ].join(' ')
-  function meshData() {
-    const tau = Math.PI * 2,
-      steps = 256,
-      rings = [],
-      pos = [],
-      norm = [],
-      attr = []
-    function ring(t, r, cut) {
-      const row = []
-      for (let i = 0; i < steps; i++) {
-        const a = (tau * i) / steps,
-          j = a * 16
-        function petal(origin, width, phase, depth) {
-          const angular = Math.abs(Math.atan2(Math.sin(j + phase), Math.cos(j + phase))) / Math.PI
-          const h = (t - origin) / width
-          return Math.max(0, 1 - angular * 0.89 - h * h * 0.97) * depth
-        }
-        const bite = cut
-          ? Math.max(
-              petal(0.48, 0.265, 0, 0.098),
-              petal(0.335, 0.286, Math.PI, 0.104),
-              petal(0.099, 0.154, 0, 0.059),
-            )
-          : 0
-        row.push([
-          (r - bite) * Math.sin(a),
-          1.77 * (t - 0.5),
-          (r - bite) * Math.cos(a),
-          bite > 0.0001 ? 0.76 : cut && t < 0.205 ? 0.58 : 0,
-        ])
+      function step(t) {
+        const u = limited.matches ? 1 : clamp((t - t0) / 660, 0, 1),
+          w = u * u * (3 - 2 * u)
+        s.tilt = init + (target - init) * w
+        s.turn = base + 0.46 * w
+        drawGlass?.()
+        if (u < 1) frame = requestAnimationFrame(step)
+        else canvas.dataset.view = String(which)
       }
-      rings.push(row)
+      step(t0)
     }
-    ring(0.001, 0.002, 0)
-    ring(0.001, 0.59, 0)
-    ring(0.004, 0.648, 0)
-    ring(0.011, 0.674, 0)
-    for (let y = 0; y <= 58; y++) {
-      let t = 0.022 + y * 0.0167
-      ring(t, 0.694 + 0.305 * t ** 1.58, 1)
-    }
-    ring(0.997, 1, 0)
-    ring(1, 0.995, 0)
-    ring(1, 0.98, 0)
-    ring(0.997, 0.973, 0)
-    for (let y = 0; y <= 26; y++) {
-      let t = 0.993 - y * 0.028
-      ring(t, 0.664 + 0.307 * t ** 1.63 - 0.057 * Math.max(0, (0.39 - t) / 0.125) ** 3, 0)
-    }
-    ring(0.25, 0.57, 0)
-    ring(0.229, 0.495, 0)
-    ring(0.219, 0.4, 0)
-    ring(0.215, 0.001, 0)
-    const diff = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]]
-    function cross([x, y, z], [a, b, c]) {
-      const n = [y * c - z * b, z * a - x * c, x * b - y * a],
-        len = Math.hypot(...n) || 1
-      return n.map((v) => v / len)
-    }
-    const faces = rings.map((r, k) =>
-      r.map((v, j) =>
-        cross(
-          diff(r[(j + 1) % steps], r[roll(j - 1, steps)]),
-          diff(rings[Math.min(k + 1, rings.length - 1)][j], rings[Math.max(0, k - 1)][j]),
-        ),
-      ),
-    )
-    function face(k, i, l, j, m, q) {
-      const p = rings[k][i],
-        a = rings[l][j],
-        b = rings[m][q],
-        n = cross(diff(a, p), diff(b, p))
-      const cut = Math.max(p[3], a[3], b[3]),
-        flat = cut ? 0.78 : 0
-      for (const [r, t] of [
-        [k, i],
-        [l, j],
-        [m, q],
-      ]) {
-        const v = rings[r][t],
-          smooth = faces[r][t]
-        pos.push(v[0], v[1], v[2])
-        attr.push(cut, 0)
-        for (let c = 0; c < 3; c++) norm.push(smooth[c] * (1 - flat) + n[c] * flat)
+    glass.addEventListener('click', (e) => {
+      const t = e.target.closest('button')
+      if (!t || !['scene', 'topic'].includes(t.dataset.go)) return
+      const i = Number(t.dataset.value)
+      if (t.dataset.go === 'scene') aim(i)
+      if (t.dataset.go === 'topic') {
+        s.topic = i
+        topic()
       }
-    }
-    for (let k = 0; k < rings.length - 1; k++)
-      for (let i = 0; i < steps; i++) {
-        const j = (i + 1) % steps
-        face(k, i, k, j, k + 1, j)
-        face(k, i, k + 1, j, k + 1, i)
-      }
-    return { position: new Float32Array(pos), normal: new Float32Array(norm), uv: new Float32Array(attr) }
-  }
-  function dimensions() {
-    const w = zone.clientWidth,
-      h = zone.clientHeight,
-      ratio = Math.min(window.devicePixelRatio || 1, 2)
-    const si = Math.sin(s.tilt),
-      co = Math.cos(s.tilt)
-    const ends = [
-      [0.89, 1],
-      [0.89, -1],
-      [-0.89, 0.7],
-      [-0.89, -0.7],
-    ].map(([a, b]) => (a * co - b * si) / (1 - 0.128 * (a * si + b * co)))
-    const low = Math.min(...ends),
-      hi = Math.max(...ends),
-      room = h < 310 ? 1.6 : 1.66
-    const scale = Math.min((0.82 * w) / h, room / (hi - low)),
-      offset = (h < 310 ? 0.087 : 0.059) - (scale * (hi + low)) / 2
-    return [Math.round(w * ratio), Math.round(h * ratio), (scale * h) / w, scale, offset]
-  }
-  function threeScene(T, data) {
-    const renderer = new T.WebGLRenderer({
-      canvas,
-      alpha: true,
-      antialias: true,
-      powerPreference: 'low-power',
+      if (!e.detail)
+        glass
+          .querySelector('[data-go="' + t.dataset.go + '"][data-value="' + i + '"]')
+          ?.focus({ preventScroll: true })
     })
-    const geometry = new T.BufferGeometry()
-    for (const [key, values] of Object.entries(data))
-      geometry.setAttribute(key, new T.BufferAttribute(values, key === 'uv' ? 2 : 3))
-    const scene = new T.Scene(),
-      camera = new T.OrthographicCamera(-1, 1, 1, -1, 0.01, 10)
-    camera.position.z = 3
-    const uniforms = { spin: { value: new T.Vector2() }, frameScale: { value: new T.Vector3() } }
-    const mat = new T.ShaderMaterial({
-      vertexShader: vertexCode,
-      fragmentShader: fragmentCode,
-      uniforms,
-      side: T.DoubleSide,
-      transparent: true,
-      depthWrite: false,
-    })
-    const cup = new T.Mesh(geometry, mat)
-    cup.frustumCulled = false
-    scene.add(cup)
-    return () => {
-      const [w, h, x, y, off] = dimensions()
-      if (!w || !h) return
-      if (canvas.width !== w || canvas.height !== h) renderer.setSize(w, h, false)
-      uniforms.spin.value.set(s.turn, s.tilt)
-      uniforms.frameScale.value.set(x, y, off)
-      renderer.render(scene, camera)
-    }
-  }
-  function nativeScene(data) {
-    const gl =
-      canvas.getContext('webgl2', { alpha: true, antialias: true }) ||
-      canvas.getContext('webgl', { alpha: true, antialias: true })
-    if (!gl) throw Error('No WebGL')
-    const p = gl.createProgram()
-    for (const [type, source] of [
-      [gl.VERTEX_SHADER, 'attribute vec3 position;attribute vec3 normal;attribute vec2 uv;' + vertexCode],
-      [gl.FRAGMENT_SHADER, fragmentCode],
-    ]) {
-      const sh = gl.createShader(type)
-      gl.shaderSource(sh, 'precision highp float;' + source)
-      gl.compileShader(sh)
-      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(sh))
-      gl.attachShader(p, sh)
-    }
-    gl.linkProgram(p)
-    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error('Program')
-    gl.useProgram(p)
-    for (const [k, v] of Object.entries(data)) {
-      const a = gl.getAttribLocation(p, k)
-      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
-      gl.bufferData(gl.ARRAY_BUFFER, v, gl.STATIC_DRAW)
-      gl.vertexAttribPointer(a, k === 'uv' ? 2 : 3, gl.FLOAT, false, 0, 0)
-      gl.enableVertexAttribArray(a)
-    }
-    gl.enable(gl.BLEND)
-    gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
-    gl.enable(gl.CULL_FACE)
-    return () => {
-      const [w, h, x, y, off] = dimensions()
-      if (!w || !h) return
-      if (canvas.width !== w || canvas.height !== h) {
-        canvas.width = w
-        canvas.height = h
-      }
-      gl.viewport(0, 0, w, h)
-      gl.clearColor(0, 0, 0, 0)
-      gl.clear(gl.COLOR_BUFFER_BIT)
-      gl.uniform2f(gl.getUniformLocation(p, 'spin'), s.turn, s.tilt)
-      gl.uniform3f(gl.getUniformLocation(p, 'frameScale'), x, y, off)
-      for (const f of [gl.FRONT, gl.BACK]) {
-        gl.cullFace(f)
-        gl.drawArrays(gl.TRIANGLES, 0, data.position.length / 3)
-      }
-    }
-  }
-  ;(async () => {
-    if (!window.WebGLRenderingContext) {
+    canvas.addEventListener('webglcontextlost', () => {
       unavailable = true
-      canvas.dataset.engine = 'photo'
+      drawGlass = null
+      zone.dataset.photo = ''
       pose()
-      return
+    })
+    canvas.addEventListener('pointerdown', (e) => {
+      cancelAnimationFrame(frame)
+      canvas.setPointerCapture(e.pointerId)
+      dragging = [e.clientX, e.clientY, s.turn, s.tilt]
+    })
+    canvas.addEventListener('pointermove', (e) => {
+      if (!dragging) return
+      s.turn = dragging[2] + (e.clientX - dragging[0]) * 0.012
+      s.tilt = clamp(dragging[3] + (e.clientY - dragging[1]) * 0.009, 0.01, Math.PI / 2)
+      const idx = s.tilt > 0.9 ? 1 : 0
+      if (s.scene !== idx) {
+        s.scene = idx
+        pose()
+      } else drawGlass?.()
+    })
+    canvas.addEventListener('lostpointercapture', () => {
+      if (dragging) {
+        dragging = null
+      }
+    })
+    new ResizeObserver(() => {
+      if (s.scene !== 2 && zone.clientWidth) drawGlass?.()
+    }).observe(zone)
+
+    /* Glass studio. The open tumbler is lathed in rings with staggered rows of bevels. */
+    const vertexCode = [
+      'uniform vec2 spin; uniform vec3 frameScale;',
+      'varying vec3 P; varying vec3 N; varying float cut;varying float flatBase;',
+      'vec3 rot(vec3 v){float a=spin.x,b=spin.y;float z=v.z*cos(a)-v.x*sin(a);return vec3(v.x*cos(a)+v.z*sin(a),v.y*cos(b)-z*sin(b),v.y*sin(b)+z*cos(b));}',
+      'void main(){P=rot(position);N=rot(normal);cut=uv.x;flatBase=smoothstep(.83,.99,abs(normal.y));float q=1.-P.z*.128;gl_Position=vec4(P.xy*frameScale.xy+vec2(0.,frameScale.z*q),-P.z*.4,q);}',
+    ].join(' ')
+    const fragmentCode = [
+      'varying vec3 P;varying vec3 N;varying float cut;varying float flatBase;',
+      'vec3 room(vec3 d){',
+      'float f=atan(d.x,d.z), altitude=d.y;',
+      'vec3 sky=mix(vec3(.026,.07,.10),vec3(.69,.82,.89),smoothstep(-.94,1.,altitude));',
+      'float band=abs(sin(f*2.0+.45+altitude*.4));',
+      'float wall=smoothstep(.29,.32,band)*(1.-smoothstep(.68,.74,band));',
+      'sky*=.2+.76*wall;sky+=vec3(.94,1.,1.08)*pow(max(0.,cos(f*3.+altitude*.31)),39.);',
+      'sky+=vec3(1.15,1.04,.94)*smoothstep(.84,.86,band)*(1.-smoothstep(.965,.99,band))*smoothstep(-.91,-.45,altitude);',
+      'sky+=vec3(1.1,1.1,1.1)*exp(-75.*abs(altitude-.22));',
+      'sky+=vec3(.73,.92,1.)*pow(abs(altitude),14.);return sky;',
+      '}',
+      'void main(){vec3 V=normalize(vec3(0.,0.,7.82)-P),n=normalize(N);',
+      'if(dot(n,V)<0.)n=-n;float grazing=pow(1.-max(dot(n,V),0.),2.7);',
+      'vec3 R=reflect(-V,n); vec3 T=refract(-V,n,.64);',
+      'vec3 refl=room(R);vec3 caustic=room(normalize(T*1.85+n*.77));',
+      'float edge=smoothstep(.48,.95,grazing);',
+      'vec3 cold=vec3(.49,.77,.88);',
+      'vec3 col=vec3(.09,.18,.25)+refl*(.61+grazing)+caustic*(.17+.42*cut);',
+      'col=mix(col,cold+.41*refl,edge*.68);',
+      'float light=max(col.r,max(col.g,col.b));float glitter=smoothstep(.55,1.22,light);',
+      'float alpha=clamp(.09+.55*grazing+.60*cut+glitter*.55,.1,.966);',
+      'col=mix(col*.70,col,glitter);gl_FragColor=vec4(col,alpha*(1.-.71*flatBase));}',
+    ].join(' ')
+    function meshData() {
+      const tau = Math.PI * 2,
+        steps = 256,
+        rings = [],
+        pos = [],
+        norm = [],
+        attr = []
+      function ring(t, r, cut) {
+        const row = []
+        for (let i = 0; i < steps; i++) {
+          const a = (tau * i) / steps,
+            j = a * 16
+          function petal(origin, width, phase, depth) {
+            const angular = Math.abs(Math.atan2(Math.sin(j + phase), Math.cos(j + phase))) / Math.PI
+            const h = (t - origin) / width
+            return Math.max(0, 1 - angular * 0.89 - h * h * 0.97) * depth
+          }
+          const bite = cut
+            ? Math.max(
+                petal(0.48, 0.265, 0, 0.098),
+                petal(0.335, 0.286, Math.PI, 0.104),
+                petal(0.099, 0.154, 0, 0.059),
+              )
+            : 0
+          row.push([
+            (r - bite) * Math.sin(a),
+            1.77 * (t - 0.5),
+            (r - bite) * Math.cos(a),
+            bite > 0.0001 ? 0.76 : cut && t < 0.205 ? 0.58 : 0,
+          ])
+        }
+        rings.push(row)
+      }
+      ring(0.001, 0.002, 0)
+      ring(0.001, 0.59, 0)
+      ring(0.004, 0.648, 0)
+      ring(0.011, 0.674, 0)
+      for (let y = 0; y <= 58; y++) {
+        let t = 0.022 + y * 0.0167
+        ring(t, 0.694 + 0.305 * t ** 1.58, 1)
+      }
+      ring(0.997, 1, 0)
+      ring(1, 0.995, 0)
+      ring(1, 0.98, 0)
+      ring(0.997, 0.973, 0)
+      for (let y = 0; y <= 26; y++) {
+        let t = 0.993 - y * 0.028
+        ring(t, 0.664 + 0.307 * t ** 1.63 - 0.057 * Math.max(0, (0.39 - t) / 0.125) ** 3, 0)
+      }
+      ring(0.25, 0.57, 0)
+      ring(0.229, 0.495, 0)
+      ring(0.219, 0.4, 0)
+      ring(0.215, 0.001, 0)
+      const diff = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]]
+      function cross([x, y, z], [a, b, c]) {
+        const n = [y * c - z * b, z * a - x * c, x * b - y * a],
+          len = Math.hypot(...n) || 1
+        return n.map((v) => v / len)
+      }
+      const faces = rings.map((r, k) =>
+        r.map((v, j) =>
+          cross(
+            diff(r[(j + 1) % steps], r[roll(j - 1, steps)]),
+            diff(rings[Math.min(k + 1, rings.length - 1)][j], rings[Math.max(0, k - 1)][j]),
+          ),
+        ),
+      )
+      function face(k, i, l, j, m, q) {
+        const p = rings[k][i],
+          a = rings[l][j],
+          b = rings[m][q],
+          n = cross(diff(a, p), diff(b, p))
+        const cut = Math.max(p[3], a[3], b[3]),
+          flat = cut ? 0.78 : 0
+        for (const [r, t] of [
+          [k, i],
+          [l, j],
+          [m, q],
+        ]) {
+          const v = rings[r][t],
+            smooth = faces[r][t]
+          pos.push(v[0], v[1], v[2])
+          attr.push(cut, 0)
+          for (let c = 0; c < 3; c++) norm.push(smooth[c] * (1 - flat) + n[c] * flat)
+        }
+      }
+      for (let k = 0; k < rings.length - 1; k++)
+        for (let i = 0; i < steps; i++) {
+          const j = (i + 1) % steps
+          face(k, i, k, j, k + 1, j)
+          face(k, i, k + 1, j, k + 1, i)
+        }
+      return { position: new Float32Array(pos), normal: new Float32Array(norm), uv: new Float32Array(attr) }
     }
-    const data = meshData()
-    try {
-      const T = await import('./vendor/three-170.js')
-      drawGlass = threeScene(T, data)
-      canvas.dataset.engine = 'three'
-    } catch {
-      try {
-        drawGlass = nativeScene(data)
-        canvas.dataset.engine = 'webgl'
-      } catch {
+    function dimensions() {
+      const w = zone.clientWidth,
+        h = zone.clientHeight,
+        ratio = Math.min(window.devicePixelRatio || 1, 2)
+      const si = Math.sin(s.tilt),
+        co = Math.cos(s.tilt)
+      const ends = [
+        [0.89, 1],
+        [0.89, -1],
+        [-0.89, 0.7],
+        [-0.89, -0.7],
+      ].map(([a, b]) => (a * co - b * si) / (1 - 0.128 * (a * si + b * co)))
+      const low = Math.min(...ends),
+        hi = Math.max(...ends),
+        room = h < 310 ? 1.6 : 1.66
+      const scale = Math.min((0.82 * w) / h, room / (hi - low)),
+        offset = (h < 310 ? 0.087 : 0.059) - (scale * (hi + low)) / 2
+      return [Math.round(w * ratio), Math.round(h * ratio), (scale * h) / w, scale, offset]
+    }
+    function threeScene(T, data) {
+      const renderer = new T.WebGLRenderer({
+        canvas,
+        alpha: true,
+        antialias: true,
+        powerPreference: 'low-power',
+      })
+      const geometry = new T.BufferGeometry()
+      for (const [key, values] of Object.entries(data))
+        geometry.setAttribute(key, new T.BufferAttribute(values, key === 'uv' ? 2 : 3))
+      const scene = new T.Scene(),
+        camera = new T.OrthographicCamera(-1, 1, 1, -1, 0.01, 10)
+      camera.position.z = 3
+      const uniforms = { spin: { value: new T.Vector2() }, frameScale: { value: new T.Vector3() } }
+      const mat = new T.ShaderMaterial({
+        vertexShader: vertexCode,
+        fragmentShader: fragmentCode,
+        uniforms,
+        side: T.DoubleSide,
+        transparent: true,
+        depthWrite: false,
+      })
+      const cup = new T.Mesh(geometry, mat)
+      cup.frustumCulled = false
+      scene.add(cup)
+      return () => {
+        const [w, h, x, y, off] = dimensions()
+        if (!w || !h) return
+        if (canvas.width !== w || canvas.height !== h) renderer.setSize(w, h, false)
+        uniforms.spin.value.set(s.turn, s.tilt)
+        uniforms.frameScale.value.set(x, y, off)
+        renderer.render(scene, camera)
+      }
+    }
+    function nativeScene(data) {
+      const gl =
+        canvas.getContext('webgl2', { alpha: true, antialias: true }) ||
+        canvas.getContext('webgl', { alpha: true, antialias: true })
+      if (!gl) throw Error('No WebGL')
+      const p = gl.createProgram()
+      for (const [type, source] of [
+        [gl.VERTEX_SHADER, 'attribute vec3 position;attribute vec3 normal;attribute vec2 uv;' + vertexCode],
+        [gl.FRAGMENT_SHADER, fragmentCode],
+      ]) {
+        const sh = gl.createShader(type)
+        gl.shaderSource(sh, 'precision highp float;' + source)
+        gl.compileShader(sh)
+        if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(sh))
+        gl.attachShader(p, sh)
+      }
+      gl.linkProgram(p)
+      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error('Program')
+      gl.useProgram(p)
+      for (const [k, v] of Object.entries(data)) {
+        const a = gl.getAttribLocation(p, k)
+        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
+        gl.bufferData(gl.ARRAY_BUFFER, v, gl.STATIC_DRAW)
+        gl.vertexAttribPointer(a, k === 'uv' ? 2 : 3, gl.FLOAT, false, 0, 0)
+        gl.enableVertexAttribArray(a)
+      }
+      gl.enable(gl.BLEND)
+      gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
+      gl.enable(gl.CULL_FACE)
+      return () => {
+        const [w, h, x, y, off] = dimensions()
+        if (!w || !h) return
+        if (canvas.width !== w || canvas.height !== h) {
+          canvas.width = w
+          canvas.height = h
+        }
+        gl.viewport(0, 0, w, h)
+        gl.clearColor(0, 0, 0, 0)
+        gl.clear(gl.COLOR_BUFFER_BIT)
+        gl.uniform2f(gl.getUniformLocation(p, 'spin'), s.turn, s.tilt)
+        gl.uniform3f(gl.getUniformLocation(p, 'frameScale'), x, y, off)
+        for (const f of [gl.FRONT, gl.BACK]) {
+          gl.cullFace(f)
+          gl.drawArrays(gl.TRIANGLES, 0, data.position.length / 3)
+        }
+      }
+    }
+    ;(async () => {
+      if (!window.WebGLRenderingContext) {
         unavailable = true
         canvas.dataset.engine = 'photo'
+        pose()
+        return
       }
-    }
-    pose()
-  })()
+      const data = meshData()
+      try {
+        const T = await import('./vendor/three-170.js')
+        drawGlass = threeScene(T, data)
+        canvas.dataset.engine = 'three'
+      } catch {
+        try {
+          drawGlass = nativeScene(data)
+          canvas.dataset.engine = 'webgl'
+        } catch {
+          unavailable = true
+          canvas.dataset.engine = 'photo'
+        }
+      }
+      pose()
+    })()
+  }
   const chapterLinks = Array.from(document.querySelectorAll('[data-chapter]'))
-  const chapters = [glass, story, index, duo]
+  const chapters = [edition, glass, story, index, duo]
   function markChapter(id) {
     for (const a of chapterLinks) {
       if (a.dataset.chapter === id) a.setAttribute('aria-current', 'location')
@@ -1354,7 +1365,7 @@
     scrollTick = false
     if (root.hidden) return
     const y = document.querySelector('.mast').offsetHeight + Math.min(140, innerHeight * 0.2)
-    markChapter((chapters.filter((v) => v.getBoundingClientRect().top <= y).pop() || glass).id)
+    markChapter((chapters.filter((v) => !v.hidden && v.getBoundingClientRect().top <= y).pop() || edition).id)
   }
   addEventListener(
     'scroll',
@@ -1394,6 +1405,8 @@
     if (!fromHistory) setURL(path)
     if (zoom.open) zoom.close()
     if (el('info').open) el('info').close()
+    glass.hidden = path.split('/')[0] !== 'crystal'
+    edition.hidden = !glass.hidden
     if (['book', 'saved'].includes(path) || Object.hasOwn(photos, path)) {
       routing = true
       try {
@@ -1419,6 +1432,8 @@
     setTools(false)
     syncLayout()
     const [chapter, sku, l, r] = path.split('/')
+    if (!glass.hidden) openStudio()
+    if (chapter === 'exhibit' || !chapter) annual.show(sku)
     const valid = Object.hasOwn(photos, sku)
     if (!initialized) {
       renderAll()
@@ -1454,7 +1469,7 @@
       renderDuo()
     }
     syncFav()
-    const section = chapters.find((v) => v.id === chapter) || glass
+    const section = chapters.find((v) => v.id === chapter) || edition
     scrollChapter(section)
   }
   function syncLayout() {

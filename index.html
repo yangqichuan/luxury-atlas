@@ -1,10 +1,10 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>L’ATLAS · 奢侈品牌图鉴</title>
-<meta name="theme-color" content="#102331">
+<meta name="theme-color" content="#fcfbf8">
 <meta name="description" content="看图认识 72 个奢侈品牌。按品类发现 223 件代表作，按集团查看品牌归属与招牌品类。">
 <meta property="og:title" content="L’ATLAS · 奢侈品牌图鉴">
-<meta property="og:description" content="72 个品牌，10 个品类，223 件代表作。浏览单品实拍，探索品牌关系。">
-<meta property="og:image" content="https://yangqichuan.github.io/luxury-atlas/editorial/dahlia.webp">
+<meta property="og:description" content="72 个品牌，10 个品类，223 件代表作。按场合看单品、价格与参考身价，探索品牌关系。">
+<meta property="og:image" content="https://yangqichuan.github.io/luxury-atlas/editorial/jewels.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2326211d'/%3E%3Ctext x='12' y='52' fill='white' font-family='serif' font-size='58'%3EL%3C/text%3E%3C/svg%3E">
 <style>@font-face{font-family:Atlas;src:url("editorial/bodoni.ttf") format("truetype");font-weight:500;font-display:swap}
 @font-face{font-family:Song;src:url("editorial/song.ttf") format("truetype");font-weight:500;font-display:swap}
@@ -272,13 +272,13 @@ figcaption a{font-size:12px;color:var(--quiet)}
 @media(hover:hover){.card:hover .thumb{transform:translate(var(--x),var(--y)) scale(calc(var(--size)*1.04))}}
 @media(max-width:640px){.hero:after{background:linear-gradient(0deg,#150d05a8,rgba(28,16,4,.28) 36%,transparent 74%)}}
 </style>
-<link rel="stylesheet" href="atlas.css">
-<link rel="modulepreload" href="vendor/three-170.js">
+<link rel="stylesheet" href="atlas.css?v=20261227-annual">
+<link rel="stylesheet" href="annual.css?v=20261227-annual">
 </head>
 <body>
 <header class="mast">
 <nav class="views" aria-label="主导航">
-<a href="#exhibit" data-chapter="exhibit" aria-current="location">水晶展厅</a>
+<a href="#exhibit" data-chapter="exhibit" aria-current="location">日常所需</a>
 <a href="#story" data-chapter="story">单品特写</a>
 <a href="#index" data-chapter="index">集团索引</a>
 <a href="#compare" data-chapter="compare">双页对读</a>
@@ -291,7 +291,8 @@ figcaption a{font-size:12px;color:var(--quiet)}
 </div></header>
 <main>
 <div id="la-maison">
-<section class="la la-glass" id="exhibit" aria-label="水晶展厅"></section>
+<section class="la la-edition" id="exhibit" aria-label="日常所需"></section>
+<section class="la la-glass" id="crystal" aria-label="水晶杯切面研究" hidden></section>
 <section class="la la-story" id="story" aria-label="单品特写"></section>
 <section class="la la-index" id="index" aria-label="集团索引"></section>
 <section class="la la-duo" id="compare" aria-label="双页对读"></section>
@@ -315,6 +316,7 @@ figcaption a{font-size:12px;color:var(--quiet)}
 <div id="tools" hidden>
 <label>集团<select id="group" aria-label="按集团查找"><option value="">全部集团</option><option value="0">路威酩轩集团</option><option value="1">开云集团</option><option value="2">历峰集团</option><option value="3">普拉达集团</option><option value="4">斯沃琪集团</option><option value="5">雅诗兰黛集团</option><option value="6">其他知名品牌</option></select></label>
 <label>品类<select id="cats" aria-label="选择品类"><option value="">全部品类</option></select></label>
+<label>价格<select id="pricing" aria-label="筛选参考价"><option value="">不限</option><option value="asc">有报价 · 低到高</option><option value="desc">有报价 · 高到低</option></select></label>
 <button id="clear">重置</button><button id="done">完成</button>
 </div></nav>
 <div class="results" hidden><span id="scope"></span><span aria-live="polite" id="num"></span><button id="reset">清除筛选</button></div>
@@ -325,10 +327,11 @@ figcaption a{font-size:12px;color:var(--quiet)}
 <div class="notes"><div><b>参股</b><strong>开云集团与华伦天奴</strong>开云持有华伦天奴 30% 的股份，Mayhoola 持有其余 70%。</div><div><b>授权</b><strong>普拉达与欧莱雅集团</strong>普拉达授权欧莱雅开发并销售 Prada 美妆产品。</div><div><b>合作</b><strong>梵诗柯香与巴卡拉</strong>为纪念巴卡拉创立 250 周年，两家合作推出晶红 540 香水。</div></div>
 </details>
 <details id="refs"><summary>如何阅读图鉴</summary>
-<p>「水晶展厅」中可拖动的杯型为造型示意。切换到实拍，能看到真实的杯底年份与投影。沿着「同品牌」「同品类」「跨界合作」继续发现作品。</p>
+<p>「日常所需」按场合选物。详情里的适用人群、使用场景与定位均为编辑建议。参考身价等于单品参考价除以所选比例，仅作换算，不设购买门槛。</p>
+<p>巴卡拉大丽花水晶杯详情中可拖动的杯型为造型示意。切换到实拍，能看到真实的杯底年份与投影。沿着「同品牌」「同品类」「跨界合作」继续发现作品。</p>
 <p>「单品特写」可按品牌浏览实物。「集团索引」的圆点表示品类对品牌的代表性，从大到小为招牌、重要、延伸。空白表示本图鉴没有收录这一组合。其他知名品牌分属不同公司。</p>
 <p>「双页对读」可以选同一品类的两个品牌进行比较。品类分档为编辑判断，不代表市场份额、销量或品质排名。</p>
-<p>「全部图鉴」为每个品牌选取一件代表作。切换品类可并排查看不同品牌的实拍，也可以点进品牌浏览它的其他产品。收藏保存在当前浏览器中。</p>
+<p>「全部图鉴」为每个品牌选取一件代表作。按价格排序时只列出已收录公开报价的单品，自填价仅供自己换算。切换品类可并排查看不同品牌的实拍，也可以点进品牌浏览它的其他产品。收藏保存在当前浏览器中。</p>
 </details>
 <details><summary>参考资料与摄影来源</summary><p>产品照片标注在每件单品的详情页。封面摄影来自以下品牌，图片版权归各自权利人所有。</p>
 <div class="refgrid"><a href="https://www.cartier.com/en-fr/jewellery/bracelets/love/love-bracelet-small-model-CRB6079117" target="_blank" rel="noreferrer">卡地亚 LOVE 手镯 ↗</a><a href="https://www.jaeger-lecoultre.com/mo-en/watches/hybris-artistica/master-hybris-artistica-calibre-945-q5263482" target="_blank" rel="noreferrer">积家 945 型机芯 ↗</a><a href="https://www.cartier.com/en-hk/fragrances/fragrances/la-panthere" target="_blank" rel="noreferrer">卡地亚 La Panthère 香水 ↗</a></div>
@@ -436,13 +439,16 @@ function displayPhoto(o,key){
  return figure
 }
 function brand(o,k){
- const edge=k&&o.links.find(e=>e[0]===k)
- return picture(o,k)+'<span class="brandtxt"><b class="'+(o.cn.length>6?'long':'')+'">'+o.cn+'</b><i class="'+(o.en.length>20?'long':'')+'">'+o.en+'</i><small>'+(edge?edge[2]:o.what)+'</small></span>'
+ const title=annual.title(o.id+(k||o.art))
+ return picture(o,k)+'<span class="brandtxt"><b class="'+(o.cn.length>6?'long':'')+'">'+o.cn+'</b><i class="'+(o.en.length>20?'long':'')+'">'+o.en+'</i><small>'+title+'</small></span>'
 }
 const clean=s=>s.normalize('NFD').replace(/[\u0300-\u036f\s.·’'-]/g,'').toLowerCase()
 function showDetails(){
  const dlg=el('info')
- if(!dlg.open)dlg.showModal()
+ if(!dlg.open){
+  dlg.dataset.route=location.hash
+  dlg.showModal()
+ }
  dlg.scrollTop=0
  dlg.querySelector('form button').focus({preventScroll:true})
 }
@@ -455,7 +461,16 @@ function detail(o,key){
  dest.prepend(displayPhoto(o,key))
  const keep=saveButton(id)
  copy.append(keep)
- if(!edge||o.art===key)copy.insertAdjacentHTML('beforeend','<p class="tip">'+o.tip+'</p>')
+ const subtitle=document.createElement('p')
+ subtitle.className='tip'
+ subtitle.textContent=annual.title(id)
+ if(!edge||o.art===key){
+   const about=document.createElement('span')
+   about.textContent=o.tip
+   subtitle.append(about)
+ }
+ copy.append(subtitle)
+ copy.insertAdjacentHTML('beforeend',annual.entry(id))
  for(const [k,n,x] of edge?[edge]:o.links){
  const b=document.createElement('button')
  b.type='button'
@@ -495,7 +510,9 @@ function gallery(vs){
  area.className='cards'
  const ranks=savedView?[...saved].reverse():priority
  const pos=o=>{const i=ranks.indexOf(o.id+(savedView?o.selected:''));return i===-1?1000:i}
- vs.sort((a,b)=>(!savedView&&a.selected&&b.selected?b.edges[0][1]-a.edges[0][1]:0)||pos(a)-pos(b))
+ const sort=el('pricing').value
+ if(sort)vs.sort((a,b)=>(sort==='asc'?1:-1)*(annual.value(a.id+a.selected)-annual.value(b.id+b.selected)))
+ else vs.sort((a,b)=>(!savedView&&a.selected&&b.selected?b.edges[0][1]-a.edges[0][1]:0)||pos(a)-pos(b))
  for(const o of vs){
   const id=o.id+(o.selected||o.art),k=o.selected
   const tile=document.createElement('article'),b=document.createElement('button')
@@ -509,6 +526,7 @@ function gallery(vs){
    b.querySelector('.brandtxt').append(sub)
   }
   if(area.children.length<4)b.querySelector('img').loading='eager'
+  b.insertAdjacentHTML('beforeend',annual.caption(id))
   b.onclick=()=>detail(o,k)
   tile.append(b,saveButton(id));area.append(tile)
  }
@@ -516,11 +534,12 @@ function gallery(vs){
 }
 function syncNav(vs,cat,g,q){
  const searching=!el('searchbar').hidden
- const filtered=!!q||!!cat||g!==''
+ const ordered=el('pricing').value
+ const filtered=!!q||!!cat||g!==''||!!ordered
  document.querySelector('.hero').hidden=savedView||filtered||searching||!el('tools').hidden
  el('book').setAttribute('aria-pressed',!savedView)
  el('favorites').setAttribute('aria-pressed',savedView)
- el('filters').classList.toggle('used',g!=='')
+ el('filters').classList.toggle('used',g!==''||!!ordered)
  for(const b of el('tabs').children){
   b.setAttribute('aria-pressed',b.dataset.cat===cat)
   if(b.dataset.cat===cat){
@@ -529,10 +548,10 @@ function syncNav(vs,cat,g,q){
   }
  }
  updateRail()
- const desc=[savedView?'我的收藏':'',g!==''?groups[g][0]:'',cat?keys[cat][0]:''].filter(Boolean)
+ const desc=[savedView?'我的收藏':'',g!==''?groups[g][0]:'',cat?keys[cat][0]:'',ordered?(ordered==='asc'?'价格由低到高':'价格由高到低'):''].filter(Boolean)
  document.querySelector('.results').hidden=!filtered&&!savedView&&!searching
  el('scope').textContent=desc.join(' · ')
- el('num').textContent=vs.length+(savedView?' 件藏品':' 个品牌')
+ el('num').textContent=vs.length+(ordered?' 件有报价的单品':savedView?' 件藏品':' 个品牌')
  el('reset').hidden=!filtered
 }
 function render(){
@@ -548,7 +567,12 @@ function render(){
    let edges=o.links.filter(([k,n,x])=>(!cat||k===cat)&&(byName||hit(x)||hit(photos[o.id+k].title)||hit(keys[k][0])||byArt&&k===o.art))
    if(!edges.length)continue
    const selected=cat||(!byName&&edges.length===1?edges[0][0]:null)
-   if(!savedView)vs.push({...o,edges,selected})
+   if(el('pricing').value){
+      for(const e of edges){
+        const id=o.id+e[0]
+        if(annualPrices[id]&&(!savedView||saved.has(id)))vs.push({...o,edges:[e],selected:e[0]})
+      }
+   }else if(!savedView)vs.push({...o,edges,selected})
    else for(const e of edges)if(saved.has(o.id+e[0]))vs.push({...o,edges:[e],selected:e[0]})
  }
 
@@ -573,11 +597,11 @@ function setTools(open){
 }
 function category(k){
  showArchive('book')
- savedView=false;setSearch(false);setTools(false);el('cats').value=k;el('group').value='';render();home()
+ savedView=false;setSearch(false);setTools(false);el('cats').value=k;el('group').value='';el('pricing').value='';render();home()
 }
 function home(){window.scrollTo({top:0,behavior:'instant'})}
 function clearFilters(){
- for(let id of ['query','cats','group'])el(id).value=''
+ for(let id of ['query','cats','group','pricing'])el(id).value=''
  render();home()
 }
 function landing(){
@@ -602,7 +626,7 @@ el('favorites').onclick=()=>{
  showArchive('saved')
  savedView=true;setSearch(false);setTools(false);clearFilters()
 }
-for(let id of ['cats','group','query'])el(id).oninput=()=>{render();home()}
+for(let id of ['cats','group','query','pricing'])el(id).oninput=()=>{render();home()}
 el('book').onclick=()=>navigate('book')
 document.addEventListener('keydown',e=>{
  if(e.key!=='Escape'||document.querySelector('dialog[open]'))return
@@ -650,7 +674,11 @@ function openProduct(){
  detail(o,id[3])
 }
 el('info').addEventListener('close',()=>{
- if(Object.hasOwn(photos,location.hash.slice(1)))history.replaceState(null,'',location.pathname+location.search+'#book')
+ // A delayed close event from the previous selection must not clear a new deep link.
+ const dialog=el('info')
+ if(!dialog.open && dialog.dataset.route===location.hash && Object.hasOwn(photos,location.hash.slice(1)))history.replaceState(null,'',location.pathname+location.search+'#book')
 })
 </script>
-<script src="atlas.js"></script></body></html>
+<script src="entries.js?v=20261227-annual"></script>
+<script src="annual.js?v=20261227-annual"></script>
+<script src="atlas.js?v=20261227-annual"></script></body></html>
