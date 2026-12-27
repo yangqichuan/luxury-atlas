@@ -26,31 +26,35 @@ const annual = (() => {
   const number = new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 2 })
   const money = (n) => '¥' + number.format(n)
   const ratios = [0.1, 0.25, 0.5, 1, 2]
-  const localKey = 'atlas.annual.'
-  function read(key) {
-    try {
-      return Number(localStorage.getItem(localKey + key))
-    } catch {
-      return 0
-    }
-  }
-  function write(key, n) {
-    try {
-      if (n) localStorage.setItem(localKey + key, String(n))
-      else localStorage.removeItem(localKey + key)
-    } catch {} // Storage may be disabled. Keep the value in memory for the current visit.
-  }
-  let ratio = read('ratio')
-  if (!ratios.includes(ratio)) ratio = 0.5
-  const custom = new Map()
-  const valid = (n) => Number.isSafeInteger(n) && n > 0 && n <= 1000000000
-  for (const id of Object.keys(photos)) {
-    if (!annualPrices[id] && valid(read(id))) custom.set(id, read(id))
-  }
+  // Only the ratio is a visitor preference. Old locally entered prices are ignored.
+  const ratioKey = 'atlas.annual.ratio'
+  let ratio = 0.5
+  try {
+    const savedRatio = Number(localStorage.getItem(ratioKey))
+    if (ratios.includes(savedRatio)) ratio = savedRatio
+  } catch {}
   const value = (id) => {
     const quote = annualPrices[id]
-    return quote ? Math.round((quote[0] * annualRates.CNY) / annualRates[quote[1]]) : custom.get(id)
+    return quote ? Math.round((quote[0] * annualRates.CNY) / annualRates[quote[1]]) : null
   }
+  const wealth = (id) => money(Math.round(value(id) * (100 / ratio)))
+  function basis(id) {
+    const source = annualPrices[id]?.[3] || '品牌官网'
+    if (source.includes('近似款')) return ['近似款参考价', '近似款约 ']
+    if (source.includes('同款起价')) return ['官网起价', '起价约 ']
+    if (source.includes('起价')) return ['系列起价', '起价约 ']
+    if (source.includes('同系列')) return ['系列参考价', '系列约 ']
+    if (source.includes('成交')) return ['拍卖成交价', '成交约 ']
+    if (source.includes('估价')) return ['拍卖估价', '估价约 ']
+    if (source.includes('二手')) return ['二手挂牌价', '二手约 ']
+    if (source.includes('挂牌')) return ['单件挂牌价', '挂牌约 ']
+    if (source.includes('市场')) return ['市场参考价', '市场约 ']
+    if (source.includes('历史')) return ['首发价', '首发约 ']
+    if (source.includes('促销')) return ['促销参考价', '促销约 ']
+    if (source.includes('零售')) return ['零售参考价', '零售约 ']
+    return ['参考售价', '约 ']
+  }
+  const noPrice = (id) => (inquiries[id] ? '按需定价' : '暂无可靠报价')
   function control() {
     return `<label class="share">单价占净资产 <span><select aria-label="单价占净资产比例" data-share>${ratios.map((r) => `<option value="${r}" ${r === ratio ? 'selected' : ''}>${r}%</option>`).join('')}</select></span></label>`
   }
@@ -63,113 +67,57 @@ const annual = (() => {
   function pair(id) {
     const price = value(id)
     if (!price) return ''
-    const provenance = annualPrices[id]?.[3] || ''
-    const label = custom.has(id)
-      ? '自填价格'
-      : provenance.includes('起价')
-        ? '系列起价'
-        : provenance.includes('同系列')
-          ? '系列参考价'
-          : provenance.includes('挂牌')
-            ? '单件挂牌价'
-            : provenance.includes('历史')
-              ? '首发价'
-              : '参考售价'
-    return `<div class="amounts"><div><small>${label}</small><b data-price="${id}">${money(price)}</b></div><div><small>参考身价</small><b data-wealth="${id}">${money(Math.round(price * (100 / ratio)))}</b></div></div>`
+    const [label] = basis(id)
+    return `<div class="amounts"><div><small>${label}</small><b data-price="${id}">${money(price)}</b></div><div><small>参考身价</small><b data-wealth="${id}">${wealth(id)}</b></div></div>`
   }
-  function note() {
-    return `<p class="math-note">参考身价按人民币单价除以所选比例换算，仅作示意，不设购买门槛。外币按 <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noreferrer">欧洲央行</a> 2026.12.24 汇率折合人民币。报价采集于 2026.12.27，随地区、规格和时间变化。挂牌价对应单件商品，系列起价和同系列报价仅供参考。</p>`
-  }
-  function blank(id) {
-    const n = custom.get(id)
-    return `<form class="write-price" data-pricefor="${id}"><label>人民币单价<input type="number" name="amount" required min="1" max="1000000000" step="1" inputmode="numeric" placeholder="输入金额" value="${n || ''}"></label><button type="submit">${n ? '更新' : '换算'}</button>${n ? '<button type="button" data-remove>清除</button>' : ''}</form>`
+  function noteText() {
+    return `<p class="math-note">参考身价按人民币单价除以所选比例换算，仅作示意，不设购买门槛。外币按 <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noreferrer">欧洲央行</a> 2026.12.24 汇率折合人民币。报价采集于 2026.12.27，随地区、规格和时间变化。挂牌价为卖方要价。标为同系列或近似款时，金额和参考身价均按所列参照物计算。</p>`
   }
   function pricing(id) {
-    const hasQuote = !!annualPrices[id]
-    const missing = inquiries[id]
-      ? `<a href="${inquiries[id]}" target="_blank" rel="noreferrer">品牌官网 · 按需定价 ↗</a>`
-      : '暂无公开报价记录'
-
-    return `${pair(id)}${hasQuote ? `<div class="quote-ref">${source(id)}</div>` : `<div class="missing">${custom.has(id) ? '自填金额仅保存在此浏览器' : missing + '　可自行填入价格'}</div>${blank(id)}`}<div class="calc-line">${control()}<button type="button" aria-expanded="false" data-how>换算说明</button></div><div hidden>${note()}</div>`
+    const inquiry = inquiries[id]
+      ? `<a class="inquiry" href="${inquiries[id]}" target="_blank" rel="noreferrer">品牌官网 · 按需定价 ↗</a>`
+      : ''
+    if (!annualPrices[id]) return `<div class="missing">${inquiry || noPrice(id)}</div>`
+    const [, , , label = '', , note] = annualPrices[id]
+    const context = note || (label.includes('近似款') ? '金额取自所列近似款，图中原件未见公开定价。' : '')
+    return `${pair(id)}<div class="quote-ref">${source(id)}</div>${inquiry}${context ? `<p class="quote-context">${context}</p>` : ''}<div class="calc-line">${control()}<button type="button" aria-expanded="false" data-how>换算说明</button></div><div hidden>${noteText()}</div>`
   }
   function entry(id) {
     return `<div class="annual-entry" data-object="${id}"><div class="price-area">${pricing(id)}</div><dl>${annualNotes[id].map((v, i) => `<dt>${['适用人群', '使用场景', '产品定位'][i]}</dt><dd>${v}</dd>`).join('')}</dl>${id === '509h' ? '<a class="open-glass" href="#crystal">3D 看杯型与实拍　↗</a>' : ''}</div>`
   }
   function captionBody(id) {
     const n = value(id)
-    if (!n) return inquiries[id] ? '按需定价' : ''
-    const type = annualPrices[id]?.[3] || ''
-    return (
-      (custom.has(id)
-        ? '自填 '
-        : type.includes('起价')
-          ? '起价约 '
-          : type.includes('同系列')
-            ? '系列约 '
-            : type.includes('挂牌')
-              ? '挂牌约 '
-              : type.includes('历史')
-                ? '首发约 '
-                : '约 ') + money(n)
-    )
+    return n ? basis(id)[1] + money(n) : noPrice(id)
   }
   const caption = (id) => `<span class="plate-quote" data-caption="${id}">${captionBody(id)}</span>`
   function summaryBody(id) {
     return value(id)
       ? pair(id) +
-          `<div class="brief-source">${annualPrices[id]?.[3] || (custom.has(id) ? '自填价格' : '品牌官网')}  ·  占净资产 <span data-percent>${ratio}%</span></div>`
-      : `<div class="brief-source">${inquiries[id] ? '按需定价' : '暂无报价记录'}　·　自填价格 ↗<br>${annualNotes[id][1]}</div>`
+          `<div class="brief-source">${annualPrices[id][3] || '品牌官网'}  ·  占净资产 <span data-percent>${ratio}%</span></div>`
+      : `<div class="brief-source">${noPrice(id)}　·　查看详情 ↗<br>${annualNotes[id][1]}</div>`
   }
   const summary = (id) =>
     `<button type="button" class="brief" data-go="inspect" data-value="${id}" data-brief="${id}" aria-label="查看${photos[id].title}的使用场景与报价">${summaryBody(id)}</button>`
-  function refresh(id) {
-    document.querySelectorAll('[data-brief]').forEach((node) => {
-      if (!id || node.dataset.brief === id) node.innerHTML = summaryBody(node.dataset.brief)
-    })
-    if (id) {
-      document.querySelectorAll('[data-caption]').forEach((node) => {
-        if (node.dataset.caption === id) node.textContent = captionBody(id)
-      })
-      const panel = el('info').querySelector('.price-area')
-      panel.innerHTML = pricing(id)
-      panel.querySelector('input')?.focus({ preventScroll: true })
-    }
-    document.querySelectorAll('[data-share]').forEach((node) => (node.value = String(ratio)))
-    document.querySelectorAll('[data-wealth]').forEach((node) => {
-      node.textContent = money(Math.round(value(node.dataset.wealth) * (100 / ratio)))
-    })
-  }
   document.addEventListener('change', (e) => {
     if (!e.target.matches('[data-share]')) return
     const r = Number(e.target.value)
     if (!ratios.includes(r)) return
     ratio = r
-    write('ratio', ratio)
-    refresh()
-  })
-  el('info').addEventListener('submit', (e) => {
-    const id = e.target.dataset.pricefor
-    if (!id) return
-    e.preventDefault()
-    const n = Number(e.target.elements.amount.value)
-    if (!valid(n) || annualPrices[id]) return
-    custom.set(id, n)
-    write(id, n)
-    refresh(id)
+    try {
+      localStorage.setItem(ratioKey, String(ratio))
+    } catch {}
+    document.querySelectorAll('[data-share]').forEach((node) => (node.value = String(ratio)))
+    document.querySelectorAll('[data-percent]').forEach((node) => (node.textContent = ratio + '%'))
+    document
+      .querySelectorAll('[data-wealth]')
+      .forEach((node) => (node.textContent = wealth(node.dataset.wealth)))
   })
   document.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-how],[data-remove]')
+    const btn = e.target.closest('[data-how]')
     if (!btn) return
-    if (btn.hasAttribute('data-remove')) {
-      const id = btn.form.dataset.pricefor
-      custom.delete(id)
-      write(id, 0)
-      refresh(id)
-    } else {
-      const note = btn.parentElement.nextElementSibling
-      note.hidden = !note.hidden
-      btn.setAttribute('aria-expanded', String(!note.hidden))
-    }
+    const note = btn.parentElement.nextElementSibling
+    note.hidden = !note.hidden
+    btn.setAttribute('aria-expanded', String(!note.hidden))
   })
   let host, photo, addHeart, active
   function show(path) {
@@ -215,7 +163,7 @@ const annual = (() => {
     ${control()}</div>
     <div class="folios" aria-live="polite"></div>
     <div class="annual-end"><div><span>人民币折算价</span><i></i>参考身价仅作比例换算</div><button type="button" aria-expanded="false" data-how>价格与来源</button></div>
-    <div class="annual-info" hidden>${note()}<div class="sources"></div></div></div>`
+    <div class="annual-info" hidden>${noteText()}<div class="sources"></div></div></div>`
     show()
   }
   return { mount, show, caption, summary, entry, value, title: (id) => titles[id] || photos[id].title }

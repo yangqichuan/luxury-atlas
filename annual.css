@@ -509,39 +509,18 @@
   padding: 15px 0 2px;
   font-weight: 500;
 }
-#info .write-price {
-  display: flex;
-  position: static;
-  margin: 9px 0;
-  justify-content: flex-start;
-  align-items: center;
-  gap: 9px;
-  pointer-events: auto;
+
+.quote-context,
+.inquiry {
+  display: block;
+  color: #6b625d;
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 7px 0;
 }
-#info .write-price label {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  white-space: nowrap;
-}
-#info .write-price input {
-  font-size: 16px;
-  padding: 4px 0;
-  cursor: text;
-  border-bottom: 1px solid #ad9b8e;
-  width: min(33cqw, 130px);
-}
-#info .write-price button {
-  width: auto;
-  height: 36px;
-  padding: 0 10px;
-  background: #302722;
-  color: white;
-}
-#info .write-price [data-remove] {
-  background: none;
-  padding: 0;
-  color: #605249;
+.quote-ref a,
+.quote-ref span {
+  overflow-wrap: anywhere;
 }
 .missing {
   font-size: 12px;
@@ -556,9 +535,6 @@
   }
   .annual-entry .share {
     font-size: 12px;
-  }
-  #info .write-price {
-    flex-wrap: wrap;
   }
 }
 .plate-quote:not(:empty) {
@@ -683,9 +659,7 @@
 #details .org + h2 {
   margin-bottom: 17px;
 }
-#info form.write-price {
-  z-index: auto;
-}
+
 #details .annual-entry .amounts small {
   color: #6b645f;
 }
